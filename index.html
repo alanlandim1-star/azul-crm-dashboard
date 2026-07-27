@@ -666,7 +666,10 @@
             <h3>Visão Financeira</h3>
             <p style="color:var(--muted);font-weight:700;margin-top:6px">Acompanhe conversões, comissões, recebimentos e evolução mensal da franquia.</p>
           </div>
-          <button class="btn" onclick="abrirModalOperacaoFinanceira()">Nova Operação</button>
+          <div class="actions">
+            <span class="tag" title="Financeiro conectado ao n8n e Supabase">🟢 Supabase conectado</span>
+            <button class="btn" onclick="abrirModalOperacaoFinanceira()">Nova Operação</button>
+          </div>
         </div>
 
         <div class="finance-toolbar">
@@ -1357,8 +1360,8 @@
   const EMAIL_SEND_URL = ""; // Endpoint futuro para envio automático pelo Azul Core
   const EMAIL_FROM = "contato@azulemprestimosabc.com.br";
   const BLACKLIST_API_URL = ""; // Futuro endpoint do Azul Core para persistência central
-  const FINANCEIRO_LIST_URL = ""; // Endpoint para listar operacoes_financeiras
-  const FINANCEIRO_SAVE_URL = ""; // Endpoint para inserir/atualizar operacoes_financeiras
+  const FINANCEIRO_LIST_URL = "https://n8n.srv1000187.hstgr.cloud/webhook/azul-crm-financeiro-listar"; // Endpoint n8n para listar operacoes_financeiras
+  const FINANCEIRO_SAVE_URL = "https://n8n.srv1000187.hstgr.cloud/webhook/azul-crm-financeiro-salvar"; // Endpoint n8n para inserir/atualizar operacoes_financeiras
   let leadsGlobais = [];
   let operacoesFinanceiras = [];
   let operacaoSelecionada = null;
@@ -2534,18 +2537,29 @@
 
   async function carregarFinanceiro(){
     try{
-      if(FINANCEIRO_LIST_URL){
-        const response=await fetch(FINANCEIRO_LIST_URL,{method:"GET"});
-        if(!response.ok) throw new Error("Falha ao carregar financeiro");
-        const data=await response.json();
-        operacoesFinanceiras=data.operacoes || data || [];
-      }else{
-        operacoesFinanceiras=obterOperacoesFinanceirasLocal();
+      const response = await fetch(FINANCEIRO_LIST_URL,{
+        method:"GET",
+        headers:{"Accept":"application/json"},
+        cache:"no-store"
+      });
+
+      const data = await response.json().catch(()=>null);
+
+      if(!response.ok){
+        throw new Error(data?.message || "Falha ao carregar o financeiro.");
       }
+
+      operacoesFinanceiras = Array.isArray(data?.operacoes)
+        ? data.operacoes
+        : (Array.isArray(data) ? data : []);
+
+      salvarOperacoesFinanceirasLocal(operacoesFinanceiras);
     }catch(error){
-      console.error(error);
-      operacoesFinanceiras=obterOperacoesFinanceirasLocal();
+      console.error("Erro ao carregar financeiro:", error);
+      operacoesFinanceiras = obterOperacoesFinanceirasLocal();
+      alert("Não foi possível consultar o financeiro no servidor. O CRM exibirá o último cache salvo neste navegador.");
     }
+
     renderizarFinanceiro();
   }
 
@@ -2852,26 +2866,30 @@
     };
 
     try{
-      if(FINANCEIRO_SAVE_URL){
-        const response=await fetch(FINANCEIRO_SAVE_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-        if(!response.ok)throw new Error("Falha ao salvar operação financeira");
-        const retorno=await response.json().catch(()=>null);
-        if(retorno?.operacao)Object.assign(payload,retorno.operacao);
-        else if(retorno?.id)payload.id=retorno.id;
-      }else if(!payload.id){
-        payload.id="local_"+Date.now();
+      const response = await fetch(FINANCEIRO_SAVE_URL,{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "Accept":"application/json"
+        },
+        body:JSON.stringify(payload)
+      });
+
+      const retorno = await response.json().catch(()=>null);
+
+      if(!response.ok){
+        const detalhes = Array.isArray(retorno?.errors)
+          ? retorno.errors.join("\n")
+          : (retorno?.message || "Falha ao salvar a operação financeira.");
+        throw new Error(detalhes);
       }
 
-      const indice=operacoesFinanceiras.findIndex(o=>String(o.id)===String(payload.id));
-      if(indice>=0)operacoesFinanceiras[indice]=payload;
-      else operacoesFinanceiras.unshift(payload);
-      salvarOperacoesFinanceirasLocal(operacoesFinanceiras);
-      renderizarFinanceiro();
       fecharModalOperacaoFinanceira();
-      alert(FINANCEIRO_SAVE_URL ? "Operação financeira salva com sucesso." : "Operação registrada na tela. Configure o endpoint financeiro para gravar no Supabase.");
+      await carregarFinanceiro();
+      alert(retorno?.message || "Operação financeira salva com sucesso no Supabase.");
     }catch(error){
-      console.error(error);
-      alert("Não foi possível salvar a operação financeira.");
+      console.error("Erro ao salvar operação financeira:", error);
+      alert("Não foi possível salvar a operação financeira.\n\n" + (error?.message || "Verifique o fluxo do n8n."));
     }
   }
 
