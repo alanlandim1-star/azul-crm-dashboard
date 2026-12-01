@@ -248,6 +248,7 @@
     .cartao-rodape{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;color:var(--suave)}
     .avatar.com-foto{overflow:hidden;background:var(--linha)}
     .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+    .campo-outro{margin-top:6px}
     .foto-perfil{display:flex;align-items:center;gap:16px}
     .foto-perfil.carregando{opacity:.6;pointer-events:none}
     .avatar-grande{width:72px;height:72px;font-size:28px}
@@ -1057,7 +1058,7 @@
         </dl>
         <fieldset class="etapas" id="fichaEtapas"><legend class="rotulo">Etapa</legend></fieldset>
         <div class="duas">
-          <label><span class="rotulo">Responsável</span><select class="campo" id="fichaResp"></select></label>
+          <label><span class="rotulo">Responsável</span><select class="campo" id="fichaResp"></select><input class="campo campo-outro" id="fichaRespOutro" placeholder="Digite o nome" maxlength="40" aria-label="Nome do responsável" hidden /></label>
           <div>
             <label><span class="rotulo">Próximo contato</span><input class="campo" id="fichaProximo" type="date" /></label>
             <div class="atalhos" role="group" aria-label="Atalhos de data">
@@ -1101,7 +1102,7 @@
         <label><span class="rotulo">O que precisa</span><select class="campo" id="nProduto"></select></label>
         <label><span class="rotulo">Valor desejado (opcional)</span><input class="campo" id="nValor" inputmode="decimal" autocomplete="off" placeholder="R$ 0,00" /></label>
         <label><span class="rotulo">Como chegou</span><select class="campo" id="nOrigem"></select></label>
-        <label><span class="rotulo">Responsável</span><select class="campo" id="nResp"></select></label>
+        <label><span class="rotulo">Responsável</span><select class="campo" id="nResp"></select><input class="campo campo-outro" id="nRespOutro" placeholder="Digite o nome" maxlength="40" aria-label="Nome do responsável" hidden /></label>
         <label class="cheio"><span class="rotulo">Anotação (opcional)</span><textarea class="campo" id="nNota"></textarea></label>
         <label class="marcar cheio"><input type="checkbox" id="nConsentimento" style="accent-color:var(--azul)" /><span><b>O cliente autorizou o contato</b><small>Ele pediu a simulação ou concordou em ser contatado.</small></span></label>
         <div class="aviso" id="nDuplicado" hidden></div>
@@ -2419,12 +2420,43 @@ const LEITOR_XLSX = (() => {
     }, INTERVALO_ATUALIZACAO);
   }
 
-  function preencherListasDaEquipe() {
-    const opcoes = estado.equipe.map((n) => `<option>${esc(n)}</option>`).join("");
-    $("#fichaResp").innerHTML = opcoes;
-    $("#nResp").innerHTML = opcoes;
-    $("#fResp").innerHTML = `<option value="">Todos os responsáveis</option>${opcoes}<option value="__sem">Sem responsável</option>`;
+  // Responsáveis: Alan e Meriany sempre aparecem (são quem atende), mais quem estiver na equipe
+  // e qualquer nome já usado nos leads. "Outro nome…" abre um campo para digitar.
+  const RESPONSAVEIS_FIXOS = ["Alan", "Meriany"];
+  function responsaveis() {
+    const vistos = new Set(), lista = [];
+    const por = (n) => { const k = semAcento(n || "").trim(); if (k && !vistos.has(k)) { vistos.add(k); lista.push(n.trim()); } };
+    RESPONSAVEIS_FIXOS.forEach(por);
+    (estado.equipe || []).forEach(por);
+    (estado.leads || []).forEach((l) => por(l.responsavel));
+    return lista;
   }
+  function preencherListasDaEquipe() {
+    const opcoes = responsaveis().map((n) => `<option>${esc(n)}</option>`).join("");
+    const comOutro = opcoes + `<option value="__outro">Outro nome…</option>`;
+    ["#fichaResp", "#nResp"].forEach((s) => {
+      const sel = $(s), antes = sel.value;
+      sel.innerHTML = comOutro;
+      if (antes && antes !== "__outro" && responsaveis().includes(antes)) sel.value = antes;
+      mostrarRespOutro(sel);
+    });
+    const f = $("#fResp"), antesF = f.value;
+    f.innerHTML = `<option value="">Todos os responsáveis</option>${opcoes}<option value="__sem">Sem responsável</option>`;
+    f.value = antesF && [...f.options].some((o) => o.value === antesF) ? antesF : "";
+  }
+  function mostrarRespOutro(sel) {
+    const campo = $(`#${sel.id}Outro`);
+    if (!campo) return;
+    campo.hidden = sel.value !== "__outro";
+    if (!campo.hidden) campo.focus();
+  }
+  // Nome escolhido no select ou digitado em "Outro nome…"
+  function respEscolhido(id) {
+    const sel = $(`#${id}`);
+    if (sel.value !== "__outro") return sel.value || null;
+    return nomeBonito($(`#${id}Outro`).value) || null;
+  }
+  ["#fichaResp", "#nResp"].forEach((s) => $(s).addEventListener("change", (e) => mostrarRespOutro(e.target)));
 
   // ---------- Carregar dados ----------
   async function carregarTudo(silencioso) {
@@ -2444,6 +2476,7 @@ const LEITOR_XLSX = (() => {
       }
       estado.idsLeads = new Set(leads.map((l) => l.id));
       estado.leads = leads.map(normalizarLead);
+      preencherListasDaEquipe();
       estado.vendas = vendas.map(normalizarVenda);
       estado.metas = Object.fromEntries((metas || []).map((m) => [String(m.mes).slice(0, 10), Number(m.valor)]));
       if (disparos) { estado.campanhas = disparos.campanhas; estado.modelos = disparos.modelos; estado.disparosProntos = true; }
@@ -2738,8 +2771,9 @@ const LEITOR_XLSX = (() => {
     $("#dLgpd").textContent = lead.consentimento_lgpd === true || lead.consentimento_lgpd === "Sim" ? "Sim" : "Não informado";
     $$("#fichaEtapas input").forEach((r) => { r.checked = r.value === etapa; });
     const resp = $("#fichaResp");
-    if (lead.responsavel && !estado.equipe.includes(lead.responsavel)) resp.insertAdjacentHTML("beforeend", `<option data-extra>${esc(lead.responsavel)}</option>`);
-    resp.value = lead.responsavel || usuarioNome();
+    preencherListasDaEquipe();
+    resp.value = lead.responsavel && responsaveis().includes(lead.responsavel) ? lead.responsavel : (responsaveis().includes(usuarioNome()) ? usuarioNome() : "Alan");
+    $("#fichaRespOutro").value = ""; mostrarRespOutro(resp);
     $("#fichaProximo").value = proximoDe(lead) || "";
     $("#fichaNota").value = "";
     $("#fichaNaoContatar").checked = !!lead.nao_contatar;
@@ -2824,7 +2858,7 @@ const LEITOR_XLSX = (() => {
     const dia = $("#fichaProximo").value;
     const nota = $("#fichaNota").value.trim().slice(0, 2000);
     const mudancas = {
-      status: etapa, responsavel: $("#fichaResp").value || null,
+      status: etapa, responsavel: respEscolhido("fichaResp"),
       data_proximo_contato: dia ? `${dia}T12:00:00-03:00` : null, nao_contatar: $("#fichaNaoContatar").checked
     };
     if (nota && nota !== (leadAberto.observacao || "")) mudancas.observacao = nota;
@@ -2837,6 +2871,7 @@ const LEITOR_XLSX = (() => {
       const resposta = await rest(`leads_azul?id=eq.${encodeURIComponent(leadAberto.id)}`, { metodo: "PATCH", corpo: mudancas, prefer: "return=representation" });
       if (!resposta || !resposta.length) throw new ErroApi("acesso", "O lead não foi salvo. Seu usuário pode não ter permissão.");
       Object.assign(leadAberto, normalizarLead(resposta[0]));
+      preencherListasDaEquipe();
       const lead = leadAberto;
       ficha.close();
       renderizar();
@@ -2864,7 +2899,9 @@ const LEITOR_XLSX = (() => {
   let ignorarDuplicado = false;
   $("#btnNovoLead").addEventListener("click", () => {
     $("#formNovoLead").reset();
-    $("#nResp").value = usuarioNome();
+    preencherListasDaEquipe();
+    $("#nResp").value = responsaveis().includes(usuarioNome()) ? usuarioNome() : "Alan";
+    $("#nRespOutro").value = ""; mostrarRespOutro($("#nResp"));
     $("#nErro").textContent = "";
     $("#nDuplicado").hidden = true;
     ignorarDuplicado = false;
@@ -2902,7 +2939,7 @@ const LEITOR_XLSX = (() => {
     const corpo = {
       nome, telefone, documento: documento || null, email: email || null, produto, produto_interesse: PRODUTOS_LEAD[produto] || "Produto a definir",
       valor_desejado: numero($("#nValor").value), origem: $("#nOrigem").value, canal_origem: "Cadastro manual", etapa_funil: "CADASTRO_MANUAL",
-      status: "Novo Lead", responsavel: $("#nResp").value, consentimento_lgpd: true, observacao: $("#nNota").value.trim() || null, convertido: false
+      status: "Novo Lead", responsavel: respEscolhido("nResp"), consentimento_lgpd: true, observacao: $("#nNota").value.trim() || null, convertido: false
     };
     const botao = $("#nSalvar");
     botao.classList.add("carregando"); botao.textContent = "Cadastrando…";
@@ -2912,6 +2949,7 @@ const LEITOR_XLSX = (() => {
       janelaLead.close();
       if (lead) {
         estado.leads.unshift(normalizarLead(lead));
+        preencherListasDaEquipe();
         if (estado.idsLeads) estado.idsLeads.add(lead.id);
         renderizar();
         avisar("Lead cadastrado.");
@@ -4174,7 +4212,7 @@ const LEITOR_XLSX = (() => {
       (regioes.length ? `<optgroup label="Regiões">${regioes.map(([r, n]) => `<option value="R:${r.id}">${esc(r.nome)} (${n})</option>`).join("")}</optgroup>` : "") +
       (ufs.length ? `<optgroup label="Estados">${ufs.map(([uf, n]) => `<option value="${uf}">${esc(GEO.NOME_UF[uf])} (${n})</option>`).join("")}</optgroup>` : ""));
     manter($("#cOrigem"), `<option value="">Todas as origens</option>` + contar((l) => origemDe(l)).map(([o, n]) => `<option value="${esc(o)}">${esc(o)} (${n})</option>`).join(""));
-    manter($("#cResp"), `<option value="">Todos os responsáveis</option>` + estado.equipe.map((n) => `<option>${esc(n)}</option>`).join("") + `<option value="__sem">Sem responsável</option>`);
+    manter($("#cResp"), `<option value="">Todos os responsáveis</option>` + responsaveis().map((n) => `<option>${esc(n)}</option>`).join("") + `<option value="__sem">Sem responsável</option>`);
     $("#cUltimaRotulo").hidden = camp.base === "leads";
   }
   function filtrosCampanha() {
