@@ -250,7 +250,7 @@
 
     /* ---------- Painel ---------- */
     .filtros-painel{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-bottom:16px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--linha)}
-    .filtros-painel label{flex:0 1 160px}
+    .filtros-painel label{flex:0 1 180px}
     .filtros-painel .rotulo{margin-bottom:5px}
     .filtros-painel .campo{height:42px}
     .filtros-painel .link{margin:0 0 11px 4px;font-size:14px}
@@ -401,6 +401,135 @@
     .so-celular{display:none!important}
 
     /* ---------- Responsivo ---------- */
+
+    /* ---------- Painel: abas (Visão geral · Mapa do Brasil) ---------- */
+    .abas-painel{display:flex;gap:2px;margin:0 0 14px;border-bottom:1px solid var(--linha);overflow-x:auto}
+    .abas-painel button{display:inline-flex;align-items:center;gap:8px;padding:9px 14px 11px;margin-bottom:-1px;border-bottom:2px solid transparent;font-weight:700;font-size:14.5px;color:var(--texto);white-space:nowrap}
+    .abas-painel button .i{width:17px;height:17px;color:var(--suave)}
+    .abas-painel button:hover{color:var(--tinta)}
+    .abas-painel button[aria-selected="true"]{color:var(--tinta);border-bottom-color:var(--azul-vivo)}
+    .abas-painel button[aria-selected="true"] .i{color:var(--azul-vivo)}
+
+    /* ---------- Mapa do Brasil ---------- */
+    .mapa-grade{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-bottom:16px;align-items:start}
+    .mapa-cartao .painel-topo,.ranking-cartao .painel-topo{flex-wrap:wrap}
+    .mapa-area{padding:10px 18px 0}
+    .mapa-area svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;overflow:visible}
+    .mapa-area .uf{stroke:#fff;stroke-width:1.1;stroke-linejoin:round;cursor:pointer;transition:filter .12s}
+    .mapa-area .uf.sem{cursor:default}
+    .mapa-area .uf:hover,.mapa-area .uf:focus-visible{filter:brightness(.9);outline:none}
+    .mapa-area .uf.sel{stroke:var(--tinta);stroke-width:2.2}
+    .mapa-area text{font-family:var(--fonte);font-size:10.5px;font-weight:700;pointer-events:none;letter-spacing:.02em}
+    .mapa-rodape{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:8px 18px 16px}
+    .legenda-mapa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12.5px;color:var(--texto)}
+    .legenda-mapa span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    .legenda-mapa i{width:16px;height:10px;border-radius:3px}
+    .mapa-nota{padding:0 18px 14px;font-size:12.5px;color:var(--suave)}
+    .mapa-nota .link{font-size:12.5px}
+    .ranking{padding:6px 8px 10px}
+    .linha-uf{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:3px 10px;width:100%;padding:9px 10px;border-radius:12px;text-align:left}
+    .linha-uf:hover{background:#F5F9FE}
+    .linha-uf .pos{font-size:12.5px;font-weight:700;color:var(--suave);font-variant-numeric:tabular-nums}
+    .linha-uf .nome-uf{min-width:0;font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .linha-uf .valor-uf{font-weight:700;font-size:14.5px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+    .linha-uf .barra,.regiao .barra{grid-column:2/4;height:6px;border-radius:99px;background:#EDF2F9;overflow:hidden}
+    .linha-uf .barra span,.regiao .barra span{display:block;height:100%;border-radius:99px;background:var(--azul-vivo)}
+    .linha-uf .sub-uf{grid-column:2/4;font-size:12.5px;color:var(--suave)}
+    .ranking-mais{display:block;margin:4px 12px 6px;font-size:13.5px}
+    .detalhe-uf{padding:14px 18px 18px}
+    .detalhe-uf .voltar{display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;font-size:13.5px}
+    .detalhe-uf .voltar .i{width:15px;height:15px}
+    .detalhe-uf h3{font-size:20px;font-weight:800;font-stretch:106%;line-height:1.2}
+    .detalhe-uf .onde{font-size:13.5px;color:var(--texto);margin:2px 0 12px}
+    .mini-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+    .mini-kpis div{padding:10px 12px;border-radius:12px;background:#F5F8FC}
+    .mini-kpis span{display:block;font-size:12.5px;color:var(--texto);font-weight:600}
+    .mini-kpis b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+    .detalhe-uf h4{margin:12px 0 6px;font-size:13.5px;font-weight:800}
+    .barrinhas li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:8px;padding:3px 0;font-size:13.5px}
+    .barrinhas .trilho{height:8px;border-radius:99px;background:#EDF2F9;overflow:hidden}
+    .barrinhas .trilho span{display:block;height:100%;border-radius:99px;background:var(--azul-vivo)}
+    .barrinhas b{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;white-space:nowrap}
+    .ddds{display:flex;flex-wrap:wrap;gap:6px}
+    .ddds span{padding:3px 9px;border-radius:99px;background:#EAF2FF;color:var(--azul);font-weight:700;font-size:12.5px}
+    .detalhe-uf .btn{margin-top:14px;width:100%}
+    .regioes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px 18px 18px}
+    .regiao{display:grid;gap:4px;padding:14px;border-radius:14px;border:1px solid var(--linha);background:#FBFDFF;text-align:left}
+    .regiao:hover{border-color:var(--azul-vivo)}
+    .regiao h3{font-size:14px;font-weight:800}
+    .regiao strong{font-size:20px;font-weight:800;font-stretch:104%;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .regiao .barra{grid-column:auto}
+    .regiao small{font-size:12.5px;color:var(--texto)}
+    .tabela-calor th,.tabela-calor td{text-align:right}
+    .tabela-calor th:first-child,.tabela-calor td:first-child{text-align:left}
+    .tabela-calor tbody tr{cursor:default}
+    .tabela-calor tbody tr:hover{background:none}
+    .tabela-calor .celula{display:inline-flex;flex-direction:column;align-items:flex-end;min-width:96px;padding:6px 10px;border-radius:9px;line-height:1.25}
+    .tabela-calor .celula b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .tabela-calor .celula small{font-size:12px;color:inherit;opacity:.88}
+
+    /* ---------- Disparos ---------- */
+    .faixa.info{background:#EEF5FF;border:1px solid #CFE0F8;color:#173E7A;font-weight:500;align-items:flex-start}
+    .faixa.info .i{margin-top:2px;color:var(--azul-vivo)}
+    .disparos-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .canal{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px;white-space:nowrap}
+    .canal .i{width:16px;height:16px}
+    .canal.whatsapp .i{color:var(--verde)}
+    .canal.email .i{color:var(--azul-vivo)}
+    .canal.sms .i{color:#6B4FD8}
+    .progresso{display:flex;align-items:center;gap:10px;min-width:170px}
+    .progresso .trilho{flex:1;height:6px;border-radius:99px;background:#EDF2F9;overflow:hidden}
+    .progresso .trilho span{display:block;height:100%;border-radius:99px;background:var(--verde)}
+    .progresso small{font-size:12.5px;color:var(--texto);white-space:nowrap;font-variant-numeric:tabular-nums}
+    .status{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap}
+    .status.aberta{background:#EAF2FF;color:var(--azul)}
+    .status.concluida,.status.enviado{background:#E5F5EC;color:#00703A}
+    .status.pendente{background:#F1F4F8;color:var(--texto)}
+    .status.pulado{background:#FFF4E5;color:#8A5200}
+    .modelos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:16px 18px 18px}
+    .modelo{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;border:1px solid var(--linha);background:#FBFDFF}
+    .modelo-topo{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .modelo h3{font-size:15px;font-weight:800}
+    .modelo p{font-size:13.5px;color:var(--texto);white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+    .modelo .acoes-modelo{display:flex;gap:6px;margin-top:auto}
+    .janela.larga{width:min(820px,calc(100vw - 24px))}
+    .passos{display:flex;gap:6px;padding:0 22px 14px}
+    .passos span{flex:1;display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--suave)}
+    .passos span::before{content:"";height:4px;border-radius:99px;background:var(--linha)}
+    .passos span.feito{color:var(--azul)}
+    .passos span.feito::before{background:var(--azul-vivo)}
+    .escolha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .escolha button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border-radius:12px;border:1px solid var(--linha-forte);background:#fff;text-align:left}
+    .escolha button b{display:inline-flex;align-items:center;gap:7px;font-size:14.5px}
+    .escolha button small{font-size:12.5px;color:var(--texto);line-height:1.35}
+    .escolha button[aria-pressed="true"]{border-color:var(--azul-vivo);box-shadow:0 0 0 3px #D9E8FF;background:#F7FBFF}
+    .contagem{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:12px 14px;border-radius:12px;background:#F4F8FE;border:1px solid #DCE8F8}
+    .contagem strong{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+    .contagem span{font-size:13.5px;color:var(--texto)}
+    .contagem .quem{flex-basis:100%;font-size:13px;color:var(--suave)}
+    .variaveis{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:var(--suave)}
+    .variaveis button{padding:3px 9px;border-radius:99px;background:#EAF2FF;color:var(--azul);font-weight:700;font-size:12.5px}
+    .contador-sms{margin-top:5px;font-size:12.5px;color:var(--suave)}
+    .contador-sms.aviso{color:#8A5200}
+    textarea.campo{height:auto;min-height:150px;padding:11px 13px;line-height:1.5;resize:vertical}
+    .previa-rotulo{font-size:12.5px;font-weight:700;color:var(--suave);margin-bottom:6px}
+    .previa{white-space:pre-wrap;word-break:break-word;padding:12px 14px;border-radius:14px 14px 14px 4px;background:#E7F8EE;border:1px solid #C9EBD6;font-size:14px;line-height:1.5}
+    .previa.email,.previa.sms{border-radius:12px;background:#fff;border-color:var(--linha)}
+    .previa .assunto{display:block;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--linha);font-weight:700}
+    .resumo-campanha{display:grid;gap:6px;font-size:14px}
+    .resumo-campanha div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #EDF2F8}
+    .resumo-campanha div span{color:var(--texto)}
+    .fila-topo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:0 22px 12px}
+    .fila-topo .progresso{flex:1}
+    .fila{max-height:min(54vh,520px);overflow-y:auto;border-top:1px solid var(--linha)}
+    .fila li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:11px 22px;border-bottom:1px solid #EDF2F8}
+    .fila li.proximo{background:#F4F8FE}
+    .fila .quem-envio{min-width:0}
+    .fila .quem-envio b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .fila .quem-envio small{display:block;font-size:12.5px;color:var(--texto);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .fila .acoes-envio{display:flex;align-items:center;gap:6px}
+    .marca-nao{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:#FEF3F2;color:var(--vermelho);font-size:11.5px;font-weight:700;vertical-align:2px}
+
     @media (max-width:1759px){
       .planilha .col-email,.planilha .col-obs{display:none}
     }
@@ -408,6 +537,8 @@
       .indicadores,.ladrilhos{grid-template-columns:repeat(2,minmax(0,1fr))}
       .hoje-grade{grid-template-columns:minmax(0,1fr)}
       .graficos{grid-template-columns:minmax(0,1fr)}
+      .mapa-grade{grid-template-columns:minmax(0,1fr)}
+      .regioes{grid-template-columns:repeat(3,minmax(0,1fr))}
     }
     @media (max-width:900px){
       .app{grid-template-columns:minmax(0,1fr)}
@@ -418,7 +549,7 @@
       .topo-acoes .rotulo-btn{display:none}
       .topo-acoes{flex-wrap:nowrap}
       .topo-acoes .btn{width:42px;padding:0}
-      .abas{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--night)}
+      .abas{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--night)}
       .abas button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:10px;color:rgba(255,255,255,.72);font-size:11.5px;font-weight:600}
       .abas button .i{color:var(--ceu)}
       .abas button[aria-current="page"]{color:#fff;background:rgba(140,203,255,.14)}
@@ -442,6 +573,14 @@
       .tabela .acoes{position:absolute;top:10px;right:12px;width:auto}
       .tabela td.so-largo{display:none}
       .tabela td:first-child{padding-right:52px}
+      .tabela.tabela-calor{display:table;width:auto;min-width:100%}
+      .tabela-calor thead{display:table-header-group}
+      .tabela-calor tbody{display:table-row-group}
+      .tabela-calor tr{display:table-row;padding:0}
+      .tabela-calor th,.tabela-calor td{display:table-cell;width:auto;padding:8px 6px;border-bottom:1px solid #EDF2F8}
+      .tabela-calor td:first-child{padding-right:6px;position:sticky;left:0;background:#fff;z-index:1}
+      .tabela-calor .celula{min-width:84px;padding:5px 8px}
+      .regiao strong{font-size:17px}
       .planilha,.planilha tbody,.planilha tfoot,.planilha tr{display:block;width:100%}
       .planilha tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 14px;border-bottom:1px solid #EDF2F8}
       .planilha tbody tr:nth-child(even) td{background:transparent}
@@ -460,6 +599,12 @@
       #tabelaCarteira td.so-largo{display:none}
       .ficha{width:100vw}
       .dados,.duas,.janela-corpo{grid-template-columns:minmax(0,1fr)}
+      .regioes{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .escolha{grid-template-columns:minmax(0,1fr)}
+      .mini-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .fila li{grid-template-columns:minmax(0,1fr)}
+      .fila .acoes-envio{justify-content:flex-start}
+      .abas button{font-size:10.5px}
       .indicador strong{font-size:26px}
     }
     @media (prefers-reduced-motion:reduce){
@@ -498,6 +643,20 @@
       <symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
       <symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></symbol>
       <symbol id="i-whatsapp" viewBox="0 0 32 32"><path d="M19.11 17.31c-.29-.14-1.7-.84-1.96-.94-.26-.1-.45-.14-.64.14-.19.29-.74.94-.91 1.13-.17.19-.33.21-.62.07-.29-.14-1.21-.45-2.31-1.42-.85-.76-1.43-1.7-1.6-1.99-.17-.29-.02-.44.12-.58.13-.13.29-.33.43-.5.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.14-.64-1.54-.88-2.11-.23-.55-.47-.48-.64-.48h-.55c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.38s1.03 2.77 1.17 2.96c.14.19 2.03 3.1 4.92 4.35.69.3 1.23.48 1.65.61.69.22 1.32.19 1.82.12.56-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33z"/><path d="M16.04 3C8.86 3 3.02 8.81 3.02 15.96c0 2.29.6 4.53 1.74 6.5L3 29l6.7-1.75a13.05 13.05 0 0 0 6.34 1.61c7.18 0 13.02-5.81 13.02-12.96S23.22 3 16.04 3zm0 23.67c-2.01 0-3.98-.54-5.69-1.57l-.41-.24-3.98 1.04 1.06-3.87-.27-.4a10.67 10.67 0 0 1-1.65-5.68c0-5.94 4.91-10.77 10.94-10.77 6.03 0 10.94 4.83 10.94 10.77s-4.91 10.72-10.94 10.72z"/></symbol>
+      <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></symbol>
+      <symbol id="i-message-square-text" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /> <path d="M13 8H7" /> <path d="M17 12H7" /></symbol>
+      <symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-skip-forward" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4" /> <line x1="19" x2="19" y1="5" y2="19" /></symbol>
+      <symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+      <symbol id="i-map-pinned" viewBox="0 0 24 24"><path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0" /> <circle cx="12" cy="8" r="2" /> <path d="M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712" /></symbol>
+      <symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /></symbol>
+      <symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
     </defs>
   </svg>
 
@@ -560,6 +719,8 @@
         <p class="menu-secao">Vendas e comissões</p>
         <button type="button" data-tela="vendas"><svg class="i" aria-hidden="true"><use href="#i-receipt-text"/></svg>Vendas<span class="contador" data-aguardando hidden></span></button>
         <button type="button" data-tela="painel"><svg class="i" aria-hidden="true"><use href="#i-chart-column-big"/></svg>Painel</button>
+        <p class="menu-secao">Relacionamento</p>
+        <button type="button" data-tela="disparos"><svg class="i" aria-hidden="true"><use href="#i-megaphone"/></svg>Disparos<span class="contador" data-campanhas-abertas hidden></span></button>
       </nav>
       <div class="eu">
         <div class="eu-topo"><span class="avatar" id="euAvatar">A</span><div><b id="euNome"></b><small id="euEmail"></small></div></div>
@@ -579,6 +740,8 @@
           <button type="button" class="btn btn-borda so-computador" id="btnImportar" data-so="vendas" aria-label="Importar planilha"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg><span class="rotulo-btn">Importar planilha</span></button>
           <button type="button" class="btn btn-borda so-computador" id="btnExportarVendas" data-so="vendas" aria-label="Exportar vendas"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="rotulo-btn">Exportar</span></button>
           <button type="button" class="btn btn-primario" id="btnNovaVenda" data-so="vendas painel" aria-label="Nova venda"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span class="rotulo-btn">Nova venda</span></button>
+          <button type="button" class="btn btn-borda so-computador" id="btnNovoModelo" data-so="disparos" aria-label="Novo modelo de mensagem"><svg class="i" aria-hidden="true"><use href="#i-message-square-text"/></svg><span class="rotulo-btn">Novo modelo</span></button>
+          <button type="button" class="btn btn-primario" id="btnNovaCampanha" data-so="disparos" aria-label="Nova campanha"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg><span class="rotulo-btn">Nova campanha</span></button>
           <button type="button" class="btn btn-primario" id="btnNovoLead" data-so="hoje leads funil" aria-label="Cadastrar lead"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span class="rotulo-btn">Novo lead</span></button>
         </div>
       </header>
@@ -645,6 +808,7 @@
           <select class="campo" id="vMes" aria-label="Mês"></select>
           <select class="campo" id="vProduto" aria-label="Produto"></select>
           <select class="campo" id="vBanco" aria-label="Banco"></select>
+          <select class="campo" id="vUF" aria-label="Estado (pelo DDD)"></select>
           <select class="campo" id="vPago" aria-label="Pago">
             <option value="">Pagas e não pagas</option>
             <option value="nao">Pago: não (aguardando o banco)</option>
@@ -673,6 +837,10 @@
 
       <!-- Painel -->
       <section class="tela" id="tela-painel" hidden>
+        <div class="abas-painel" role="tablist" aria-label="Partes do Painel">
+          <button type="button" role="tab" id="abaGeral" aria-controls="painelGeral" aria-selected="true" data-aba-painel="geral"><svg class="i" aria-hidden="true"><use href="#i-chart-column-big"/></svg>Visão geral</button>
+          <button type="button" role="tab" id="abaMapa" aria-controls="painelMapa" aria-selected="false" data-aba-painel="mapa" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg>Mapa do Brasil</button>
+        </div>
         <div class="filtros-painel">
           <label><span class="rotulo">Ano</span><select class="campo" id="pAno"></select></label>
           <label><span class="rotulo">Mês</span><select class="campo" id="pMes"></select></label>
@@ -680,6 +848,8 @@
           <label><span class="rotulo">Banco</span><select class="campo" id="pBanco"></select></label>
           <button type="button" class="link" id="pLimpar" hidden>Voltar para este mês</button>
         </div>
+
+        <div id="painelGeral" role="tabpanel" aria-labelledby="abaGeral">
 
         <div class="bloco">
           <div class="bloco-topo"><h2>Vendas</h2><span id="pPeriodo"></span></div>
@@ -740,6 +910,72 @@
             <li>Produto líder ignora o filtro de produto, e banco líder ignora o filtro de banco, para dar para comparar.</li>
           </ul>
         </details>
+        </div>
+
+        <div id="painelMapa" role="tabpanel" aria-labelledby="abaMapa" hidden>
+          <div class="bloco">
+            <div class="ladrilhos">
+              <div class="ladrilho heroi"><span>Estados com vendas</span><strong class="num" id="mEstados">—</strong><small id="mEstadosSub"></small></div>
+              <div class="ladrilho"><span>Região que mais vende</span><strong id="mRegiaoLider">—</strong><small id="mRegiaoSub"></small></div>
+              <div class="ladrilho"><span>Estado que mais vende</span><strong id="mUfLider">—</strong><small id="mUfSub"></small></div>
+              <div class="ladrilho"><span>Vendas sem DDD</span><strong class="num" id="mSemDDD">—</strong><small id="mSemDDDSub"></small></div>
+            </div>
+          </div>
+          <div class="mapa-grade">
+            <section class="painel mapa-cartao" aria-labelledby="mapaTitulo">
+              <div class="painel-topo">
+                <div><h2 id="mapaTitulo">Onde você vende</h2><p id="mapaSub">Pelo DDD do telefone de cada cliente.</p></div>
+                <div class="alternar" role="group" aria-label="O que o mapa mostra">
+                  <button type="button" data-metrica="valor" aria-pressed="true">Valor</button>
+                  <button type="button" data-metrica="n" aria-pressed="false">Nº de vendas</button>
+                  <button type="button" data-metrica="comissao" aria-pressed="false">Comissão</button>
+                </div>
+              </div>
+              <div class="mapa-area" id="mapaArea"></div>
+              <div class="mapa-rodape">
+                <div class="legenda-mapa" id="mapaLegenda"></div>
+                <button type="button" class="ver-tabela" id="mapaVerTabela">Ver como tabela</button>
+              </div>
+              <div class="tabela-caixa" id="mapaTabela" hidden></div>
+              <p class="mapa-nota" id="mapaNota"></p>
+            </section>
+            <section class="painel ranking-cartao" id="mRanking" aria-live="polite"></section>
+          </div>
+          <section class="painel bloco" aria-labelledby="regioesTitulo">
+            <div class="painel-topo"><div><h2 id="regioesTitulo">Regiões</h2><p>Quanto cada região vende, em % das vendas com DDD, e o produto que mais sai. Clique para ver no mapa.</p></div></div>
+            <div class="regioes" id="mRegioes"></div>
+          </section>
+          <section class="painel bloco" aria-labelledby="matrizTitulo">
+            <div class="painel-topo"><div><h2 id="matrizTitulo">O que mais vende em cada região</h2><p>Valor vendido por produto. O tom mais forte mostra o produto que mais pesa na região.</p></div></div>
+            <div class="tabela-caixa"><table class="tabela tabela-calor" id="mMatriz"><thead></thead><tbody></tbody></table></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Disparos -->
+      <section class="tela" id="tela-disparos" hidden>
+        <div class="faixa info" id="dAviso">
+          <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+          <span><b>Como os disparos saem hoje.</b> WhatsApp sai uma por uma pelo seu próprio WhatsApp, o jeito que não bloqueia o número. E-mail abre pronto no Gmail. SMS sai pelo celular ou por lista para a operadora. Quem marcou "Não contatar" fica sempre de fora. O envio automático chega com as integrações.</span>
+        </div>
+        <div class="disparos-barra">
+          <div class="alternar" role="group" aria-label="O que mostrar">
+            <button type="button" data-dvista="campanhas" aria-pressed="true">Campanhas</button>
+            <button type="button" data-dvista="modelos" aria-pressed="false">Modelos de mensagem</button>
+          </div>
+          <span id="dResumo" class="num" style="font-size:13.5px;color:var(--texto)"></span>
+        </div>
+        <section class="painel" id="dCampanhas" aria-label="Campanhas">
+          <div class="tabela-caixa">
+            <table class="tabela" id="tabelaCampanhas">
+              <thead><tr><th>Campanha</th><th>Canal</th><th>Progresso</th><th>Criada</th><th>Situação</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="painel" id="dModelos" aria-label="Modelos de mensagem" hidden>
+          <div class="modelos" id="listaModelos"></div>
+        </section>
       </section>
     </main>
 
@@ -749,6 +985,7 @@
       <button type="button" data-tela="funil"><svg class="i" aria-hidden="true"><use href="#i-square-kanban"/></svg>Funil</button>
       <button type="button" data-tela="vendas"><svg class="i" aria-hidden="true"><use href="#i-receipt-text"/></svg>Vendas</button>
       <button type="button" data-tela="painel"><svg class="i" aria-hidden="true"><use href="#i-chart-column-big"/></svg>Painel</button>
+      <button type="button" data-tela="disparos"><svg class="i" aria-hidden="true"><use href="#i-megaphone"/></svg>Disparos</button>
     </nav>
   </div>
 
@@ -927,6 +1164,126 @@
       <div class="janela-rodape">
         <button type="button" class="btn btn-borda" data-fechar>Cancelar</button>
         <button type="submit" class="btn btn-primario" id="tsSalvar">Salvar nova senha</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ================= Nova campanha ================= -->
+  <dialog class="janela larga" id="janelaCampanha" aria-labelledby="campTitulo">
+    <form method="dialog" id="formCampanha" novalidate>
+      <div class="janela-topo">
+        <div><h2 id="campTitulo">Nova campanha</h2><p id="campSub">Escolha o canal e quem vai receber.</p></div>
+        <button type="button" class="fechar" data-fechar aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="passos" aria-hidden="true"><span id="passo1" class="feito">1. Canal e público</span><span id="passo2">2. Mensagem</span><span id="passo3">3. Conferir</span></div>
+
+      <div class="janela-corpo" id="campEtapa1">
+        <div class="cheio">
+          <span class="rotulo">Canal</span>
+          <div class="escolha" role="group" aria-label="Canal">
+            <button type="button" data-canal="whatsapp" aria-pressed="true"><b><svg class="i" aria-hidden="true" style="color:var(--verde)"><use href="#i-whatsapp"/></svg>WhatsApp</b><small>Uma por uma, pelo seu WhatsApp</small></button>
+            <button type="button" data-canal="email" aria-pressed="false"><b><svg class="i" aria-hidden="true" style="color:var(--azul-vivo)"><use href="#i-mail"/></svg>E-mail</b><small>Abre pronto no Gmail</small></button>
+            <button type="button" data-canal="sms" aria-pressed="false"><b><svg class="i" aria-hidden="true" style="color:#6B4FD8"><use href="#i-smartphone"/></svg>SMS</b><small>Pelo celular ou lista para a operadora</small></button>
+          </div>
+        </div>
+        <div class="cheio">
+          <span class="rotulo">Quem recebe</span>
+          <div class="alternar" role="group" aria-label="Quem recebe">
+            <button type="button" data-base="clientes" aria-pressed="true">Clientes</button>
+            <button type="button" data-base="leads" aria-pressed="false">Leads que ainda não compraram</button>
+            <button type="button" data-base="todos" aria-pressed="false">Todos</button>
+          </div>
+        </div>
+        <label><span class="rotulo">Etapa</span><select class="campo" id="cEtapa"></select></label>
+        <label><span class="rotulo">Produto</span><select class="campo" id="cProduto"></select></label>
+        <label><span class="rotulo">Região ou estado</span><select class="campo" id="cLugar"></select><span class="ajuda">Pelo DDD do telefone.</span></label>
+        <label><span class="rotulo">Origem</span><select class="campo" id="cOrigem"></select></label>
+        <label><span class="rotulo">Responsável</span><select class="campo" id="cResp"></select></label>
+        <label id="cUltimaRotulo"><span class="rotulo">Última compra</span><select class="campo" id="cUltima">
+          <option value="0">Qualquer data</option>
+          <option value="3">Há mais de 3 meses</option>
+          <option value="6">Há mais de 6 meses</option>
+          <option value="12">Há mais de 12 meses</option>
+        </select><span class="ajuda">Bom para oferecer refinanciamento ou portabilidade.</span></label>
+        <div class="cheio contagem" id="cContagem" aria-live="polite"></div>
+      </div>
+
+      <div class="janela-corpo" id="campEtapa2" hidden>
+        <label class="cheio"><span class="rotulo">Começar de um modelo</span><select class="campo" id="cModelo"></select></label>
+        <label class="cheio" id="cAssuntoRotulo"><span class="rotulo">Assunto do e-mail</span><input class="campo" id="cAssunto" maxlength="150" /></label>
+        <div class="cheio">
+          <label for="cTexto" class="rotulo">Mensagem</label>
+          <textarea class="campo" id="cTexto" maxlength="4000" rows="7"></textarea>
+          <div class="variaveis" id="cVariaveis">Inserir:
+            <button type="button" data-var="{primeiro_nome}">primeiro nome</button>
+            <button type="button" data-var="{nome}">nome completo</button>
+            <button type="button" data-var="{produto}">produto</button>
+            <button type="button" data-var="{valor}">valor</button>
+          </div>
+          <p class="contador-sms" id="cContadorSms" hidden></p>
+        </div>
+        <label class="cheio" style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" id="cSalvarModelo" /> Guardar esta mensagem como modelo</label>
+        <label class="cheio" id="cNomeModeloRotulo" hidden><span class="rotulo">Nome do modelo</span><input class="campo" id="cNomeModelo" maxlength="60" /></label>
+        <div class="cheio">
+          <p class="previa-rotulo" id="cPreviaRotulo">Como chega</p>
+          <div class="previa" id="cPrevia"></div>
+        </div>
+      </div>
+
+      <div class="janela-corpo" id="campEtapa3" hidden>
+        <label class="cheio"><span class="rotulo">Nome da campanha</span><input class="campo" id="cNome" maxlength="80" /></label>
+        <div class="cheio resumo-campanha" id="cResumo"></div>
+        <p class="cheio ajuda" id="cAvisoFinal"></p>
+      </div>
+
+      <p class="erro-form" id="cErro" role="alert" style="padding:0 22px"></p>
+      <div class="janela-rodape">
+        <button type="button" class="btn btn-borda empurra" id="cVoltar" hidden><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Voltar</button>
+        <button type="button" class="btn btn-borda" data-fechar>Cancelar</button>
+        <button type="button" class="btn btn-primario" id="cAvancar">Continuar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ================= Fila de envio de uma campanha ================= -->
+  <dialog class="janela larga" id="janelaFila" aria-labelledby="envioTitulo">
+    <form method="dialog">
+      <div class="janela-topo">
+        <div><h2 id="envioTitulo">Campanha</h2><p id="envioSub"></p></div>
+        <button type="button" class="fechar" data-fechar aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="fila-topo">
+        <div class="progresso" id="filaProgresso"></div>
+        <button type="button" class="btn btn-primario btn-pequeno" id="filaProximo"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Enviar o próximo</button>
+        <button type="button" class="btn btn-borda btn-pequeno" id="filaCsv"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Baixar lista</button>
+        <button type="button" class="btn btn-borda btn-pequeno" id="filaTodos" hidden><svg class="i" aria-hidden="true"><use href="#i-list-checks"/></svg>Marcar todos como enviados</button>
+      </div>
+      <ul class="fila" id="filaLista"></ul>
+      <div class="janela-rodape">
+        <button type="button" class="btn btn-perigo empurra" id="filaApagar"><svg class="i" aria-hidden="true"><use href="#i-trash-2"/></svg>Apagar campanha</button>
+        <button type="button" class="btn btn-borda" data-fechar>Fechar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ================= Modelo de mensagem ================= -->
+  <dialog class="janela" id="janelaModelo" aria-labelledby="modeloTitulo">
+    <form method="dialog" id="formModelo" novalidate>
+      <div class="janela-topo">
+        <div><h2 id="modeloTitulo">Novo modelo</h2><p>Use {primeiro_nome}, {nome}, {produto} e {valor}: cada pessoa recebe com os dados dela.</p></div>
+        <button type="button" class="fechar" data-fechar aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="janela-corpo">
+        <label><span class="rotulo">Nome do modelo</span><input class="campo" id="mdNome" maxlength="60" /></label>
+        <label><span class="rotulo">Canal</span><select class="campo" id="mdCanal"><option value="whatsapp">WhatsApp</option><option value="email">E-mail</option><option value="sms">SMS</option></select></label>
+        <label class="cheio" id="mdAssuntoRotulo" hidden><span class="rotulo">Assunto do e-mail</span><input class="campo" id="mdAssunto" maxlength="150" /></label>
+        <label class="cheio"><span class="rotulo">Mensagem</span><textarea class="campo" id="mdTexto" maxlength="4000" rows="7"></textarea></label>
+        <p class="erro-form" id="mdErro" role="alert"></p>
+      </div>
+      <div class="janela-rodape">
+        <button type="button" class="btn btn-perigo empurra" id="mdApagar" hidden><svg class="i" aria-hidden="true"><use href="#i-trash-2"/></svg>Apagar</button>
+        <button type="button" class="btn btn-borda" data-fechar>Cancelar</button>
+        <button type="submit" class="btn btn-primario" id="mdSalvar">Salvar modelo</button>
       </div>
     </form>
   </dialog>
@@ -1158,6 +1515,137 @@ const CALC = (() => {
   }
 
   return { PRODUTOS, MESES, ABREV, calcular, diasUteis, feriados, somarMeses, somarDias, diasEntre, fimDoMes };
+})();
+
+
+  </script>
+  <script>
+  /* Onde o CRM vende: estado e região de cada venda, pelo DDD do telefone do cliente.
+   Tabela de DDDs da Anatel. Contornos dos estados: Natural Earth 1:50m (domínio público).
+   Nada aqui depende do navegador. */
+const GEO = (() => {
+  const UF_DO_DDD = {
+    11: "SP", 12: "SP", 13: "SP", 14: "SP", 15: "SP", 16: "SP", 17: "SP", 18: "SP", 19: "SP",
+    21: "RJ", 22: "RJ", 24: "RJ", 27: "ES", 28: "ES",
+    31: "MG", 32: "MG", 33: "MG", 34: "MG", 35: "MG", 37: "MG", 38: "MG",
+    41: "PR", 42: "PR", 43: "PR", 44: "PR", 45: "PR", 46: "PR", 47: "SC", 48: "SC", 49: "SC",
+    51: "RS", 53: "RS", 54: "RS", 55: "RS",
+    61: "DF", 62: "GO", 64: "GO", 63: "TO", 65: "MT", 66: "MT", 67: "MS", 68: "AC", 69: "RO",
+    71: "BA", 73: "BA", 74: "BA", 75: "BA", 77: "BA", 79: "SE", 81: "PE", 87: "PE", 82: "AL", 83: "PB",
+    84: "RN", 85: "CE", 88: "CE", 86: "PI", 89: "PI",
+    91: "PA", 93: "PA", 94: "PA", 92: "AM", 97: "AM", 95: "RR", 96: "AP", 98: "MA", 99: "MA"
+  };
+  const NOME_UF = {
+    AC: "Acre", AL: "Alagoas", AP: "Amapá", AM: "Amazonas", BA: "Bahia", CE: "Ceará", DF: "Distrito Federal",
+    ES: "Espírito Santo", GO: "Goiás", MA: "Maranhão", MT: "Mato Grosso", MS: "Mato Grosso do Sul",
+    MG: "Minas Gerais", PA: "Pará", PB: "Paraíba", PR: "Paraná", PE: "Pernambuco", PI: "Piauí",
+    RJ: "Rio de Janeiro", RN: "Rio Grande do Norte", RS: "Rio Grande do Sul", RO: "Rondônia", RR: "Roraima",
+    SC: "Santa Catarina", SP: "São Paulo", SE: "Sergipe", TO: "Tocantins"
+  };
+  const REGIOES = [
+    { id: "N", nome: "Norte", ufs: ["AC", "AP", "AM", "PA", "RO", "RR", "TO"] },
+    { id: "NE", nome: "Nordeste", ufs: ["AL", "BA", "CE", "MA", "PB", "PE", "PI", "RN", "SE"] },
+    { id: "CO", nome: "Centro-Oeste", ufs: ["DF", "GO", "MT", "MS"] },
+    { id: "SE", nome: "Sudeste", ufs: ["ES", "MG", "RJ", "SP"] },
+    { id: "S", nome: "Sul", ufs: ["PR", "RS", "SC"] }
+  ];
+  const REGIAO_DA_UF = {};
+  REGIOES.forEach((r) => r.ufs.forEach((uf) => { REGIAO_DA_UF[uf] = r.id; }));
+  const UFS = Object.keys(NOME_UF).sort();
+
+  // "(11) 98765-4321", "5511987654321", "011987654321" → "11". Sem DDD válido → null.
+  function ddd(telefone) {
+    let d = String(telefone || "").replace(/\D/g, "");
+    if (d.length >= 12 && d.startsWith("55")) d = d.slice(2);
+    if (d.length === 12 && d.startsWith("0")) d = d.slice(1);
+    if (d.length < 10 || d.length > 11) return null;
+    const x = d.slice(0, 2);
+    return UF_DO_DDD[Number(x)] ? x : null;
+  }
+  const ufDoTelefone = (telefone) => { const x = ddd(telefone); return x ? UF_DO_DDD[Number(x)] : null; };
+
+  // Mesmos filtros do Painel: ano, mês (0 = ano todo), produto e banco.
+  function noFiltro(v, f) {
+    if (!v.data || Number(v.data.slice(0, 4)) !== Number(f.ano)) return false;
+    if (f.mes && Number(v.data.slice(5, 7)) !== Number(f.mes)) return false;
+    if (f.produto && v.produto !== f.produto) return false;
+    if (f.banco && v.banco !== f.banco) return false;
+    return true;
+  }
+  const vazio = () => ({ n: 0, valor: 0, comissao: 0, produtos: {}, bancos: {}, ddds: {} });
+  function somar(alvo, v, dddDaVenda) {
+    const comissao = v.pago ? Number(v.valor_comissao) || 0 : 0;
+    alvo.n += 1; alvo.valor += v.valor; alvo.comissao += comissao;
+    const p = alvo.produtos[v.produto] || (alvo.produtos[v.produto] = { n: 0, valor: 0 });
+    p.n += 1; p.valor += v.valor;
+    const b = alvo.bancos[v.banco] || (alvo.bancos[v.banco] = { n: 0, valor: 0 });
+    b.n += 1; b.valor += v.valor;
+    if (dddDaVenda) alvo.ddds[dddDaVenda] = (alvo.ddds[dddDaVenda] || 0) + 1;
+  }
+  const centavos = (x) => Math.round(x * 100) / 100;
+  function fechar(a) {
+    a.valor = centavos(a.valor); a.comissao = centavos(a.comissao);
+    a.ticket = a.n ? centavos(a.valor / a.n) : 0;
+    const ord = (o) => Object.entries(o).map(([nome, x]) => ({ nome, n: x.n, valor: centavos(x.valor) }))
+      .sort((p, q) => q.valor - p.valor || q.n - p.n || p.nome.localeCompare(q.nome));
+    a.listaProdutos = ord(a.produtos);
+    a.listaBancos = ord(a.bancos);
+    a.produtoLider = a.listaProdutos.length ? a.listaProdutos[0].nome : null;
+    a.listaDdds = Object.entries(a.ddds).map(([d, n]) => ({ ddd: d, n })).sort((p, q) => q.n - p.n || p.ddd.localeCompare(q.ddd));
+    return a;
+  }
+
+  function agregar(vendas, filtros) {
+    const porUF = {}, porRegiao = {};
+    UFS.forEach((uf) => { porUF[uf] = vazio(); });
+    REGIOES.forEach((r) => { porRegiao[r.id] = vazio(); });
+    const total = vazio(), semDDD = vazio();
+    (vendas || []).forEach((v) => {
+      if (!noFiltro(v, filtros)) return;
+      const d = ddd(v.telefone);
+      somar(total, v, d);
+      if (!d) { somar(semDDD, v, null); return; }
+      const uf = UF_DO_DDD[Number(d)];
+      somar(porUF[uf], v, d);
+      somar(porRegiao[REGIAO_DA_UF[uf]], v, d);
+    });
+    UFS.forEach((uf) => fechar(porUF[uf]));
+    REGIOES.forEach((r) => fechar(porRegiao[r.id]));
+    fechar(total); fechar(semDDD);
+    // % sobre o que dá para pôr no mapa (vendas com DDD): estados e regiões somam 100%.
+    const comDDD = { n: total.n - semDDD.n, valor: centavos(total.valor - semDDD.valor) };
+    const parte = (x) => (comDDD.valor ? x.valor / comDDD.valor : 0);
+    UFS.forEach((uf) => { porUF[uf].part = parte(porUF[uf]); });
+    REGIOES.forEach((r) => { porRegiao[r.id].part = parte(porRegiao[r.id]); });
+    const ranking = UFS.filter((uf) => porUF[uf].n).sort((a, b) => porUF[b].valor - porUF[a].valor || porUF[b].n - porUF[a].n || a.localeCompare(b));
+    const regioesOrdem = REGIOES.map((r) => r.id).sort((a, b) => porRegiao[b].valor - porRegiao[a].valor || a.localeCompare(b));
+    // Produto × região: valor e nº de vendas
+    const produtos = [...new Set(Object.keys(total.produtos))];
+    const matriz = produtos.map((p) => ({
+      produto: p,
+      total: { n: total.produtos[p].n, valor: centavos(total.produtos[p].valor) },
+      regioes: Object.fromEntries(REGIOES.map((r) => [r.id, porRegiao[r.id].produtos[p] ? { n: porRegiao[r.id].produtos[p].n, valor: centavos(porRegiao[r.id].produtos[p].valor) } : { n: 0, valor: 0 }]))
+    })).sort((a, b) => b.total.valor - a.total.valor || a.produto.localeCompare(b.produto));
+    return { porUF, porRegiao, total, semDDD, comDDD, ranking, regioesOrdem, matriz, estadosComVenda: ranking.length };
+  }
+
+  // Faixas de cor: até 5 quebras pelos valores dos estados que venderam (quantis, sem repetir).
+  function faixas(valores, n = 5) {
+    const v = valores.filter((x) => x > 0).sort((a, b) => a - b);
+    if (!v.length) return [];
+    if (v.length <= n) return [...new Set(v)];
+    const q = [];
+    for (let i = 1; i <= n; i++) q.push(v[Math.min(v.length - 1, Math.ceil((i / n) * v.length) - 1)]);
+    return [...new Set(q)];
+  }
+  const faixaDe = (valor, quebras) => {
+    if (!(valor > 0)) return -1;
+    const i = quebras.findIndex((q) => valor <= q);
+    return i === -1 ? quebras.length - 1 : i;
+  };
+
+  const MAPA = {"viewBox":"0 0 600 615","fonte":"Natural Earth 1:50m (domínio público)","estados":{"AC":{"nome":"Acre","d":"M117.9 241.1L106.1 248.3L101.6 252.8L96.4 253.1L92.8 257.3L86.6 259.5L84.8 257.8L79.1 257.0L68.2 256.6L62.5 258.7L59.7 256.8L58.1 257.8L58.1 239.6L59.6 233.7L49.2 241.8L35.7 242.4L32.2 234.8L19.8 233.3L23.4 228.8L23.3 226.8L14.7 216.9L11.4 210.6L12.2 208.2L8.0 204.8L8.6 202.0L12.2 201.0L11.1 198.0L27.9 205.3L62.1 214.0Z","cx":60.5,"cy":231.4,"w":110,"h":62},"AL":{"nome":"Alagoas","d":"M544.8 234.8L541.1 232.3L548.2 224.8L549.2 226.6L551.5 226.1L560.2 232.4L561.8 231.0L565.6 231.4L569.0 230.0L574.0 225.3L583.3 225.1L586.8 225.6L584.0 230.5L577.7 237.7L575.8 237.5L575.9 240.0L568.0 249.8L559.0 241.6Z","cx":564.8,"cy":234.8,"w":46,"h":25},"AM":{"nome":"Amazonas","d":"M114.9 239.8L62.1 214.0L27.9 205.3L10.9 197.5L12.6 193.7L20.9 188.0L19.4 182.4L23.2 175.3L24.6 167.4L40.1 157.9L53.1 155.5L55.7 152.8L61.6 152.5L64.1 154.8L68.0 154.8L76.6 107.1L73.4 100.5L73.1 96.6L66.6 90.9L66.8 79.9L75.5 77.5L78.3 79.1L80.2 78.6L80.1 75.5L77.9 72.6L69.8 72.5L69.9 62.5L74.4 61.5L94.8 62.3L93.6 60.4L94.5 58.2L98.4 61.9L106.4 56.2L110.5 62.6L111.1 70.5L114.2 70.0L122.7 77.2L132.0 73.6L134.3 75.8L133.8 78.2L140.6 71.7L147.1 68.9L149.8 66.4L154.0 65.3L157.4 58.7L166.1 54.6L169.7 55.3L171.9 57.7L176.3 58.8L175.1 64.1L177.5 67.0L180.2 76.4L178.9 77.5L179.6 80.4L178.2 88.4L182.2 98.6L179.3 100.6L186.4 106.3L188.6 110.1L192.5 111.0L193.8 99.9L198.4 96.4L202.7 97.3L205.7 101.8L211.6 99.6L210.8 96.7L212.0 92.4L216.2 85.3L233.5 85.3L233.7 94.1L235.4 95.4L235.9 99.4L239.9 102.0L240.6 104.8L251.6 113.1L260.0 116.6L265.1 120.3L265.1 122.2L268.8 121.9L270.4 125.5L239.9 191.2L240.7 195.4L244.4 201.4L241.5 208.2L241.1 215.8L238.3 223.1L192.6 223.4L191.0 222.1L188.0 225.0L184.9 223.4L181.3 217.5L178.8 217.1L176.1 212.5L163.9 211.6L163.1 214.1L157.1 218.4L158.2 219.8L157.0 222.1L155.1 222.1L155.3 226.0L145.4 226.7L140.8 233.6L138.8 230.9L130.7 235.6L128.2 233.3L121.3 233.2L119.7 236.7Z","cx":146.2,"cy":152.9,"w":259,"h":185},"AP":{"nome":"Amapá","d":"M337.5 106.6L332.2 106.3L330.5 105.2L329.9 102.1L328.1 102.2L326.5 94.8L322.2 91.7L320.7 87.9L319.0 82.8L319.2 77.7L314.7 74.3L314.4 69.4L312.9 69.7L311.1 66.9L307.6 67.1L304.8 65.6L300.6 61.7L295.1 61.5L294.2 57.9L295.4 51.5L298.3 54.3L304.1 56.2L309.5 52.6L313.3 54.1L315.9 52.8L317.2 54.5L321.4 55.2L325.4 52.4L330.9 39.9L342.6 22.5L343.8 22.5L347.4 25.9L355.0 56.0L356.5 56.4L358.8 60.6L366.3 63.3L367.1 70.9L361.2 75.9L354.4 85.3L346.5 90.0L340.2 100.4L340.0 104.4ZM360.2 55.7L361.2 59.0L358.8 59.4L358.3 56.1Z","cx":335.9,"cy":66.3,"w":73,"h":84},"BA":{"nome":"Bahia","d":"M424.8 317.1L426.5 314.3L426.4 309.1L421.9 303.7L421.2 298.4L423.8 293.8L422.5 290.8L424.1 288.0L421.7 285.3L422.8 280.7L420.0 278.3L420.4 274.4L424.0 271.9L421.1 269.4L424.0 266.9L418.8 265.3L416.7 262.5L419.7 257.2L421.5 256.3L420.7 253.9L428.8 247.3L432.4 248.7L435.4 254.3L439.5 256.1L443.3 255.4L447.0 251.9L451.8 251.9L456.3 248.9L459.4 242.8L459.8 239.3L457.8 233.5L463.2 231.6L464.3 233.3L468.0 232.7L472.1 235.4L475.6 235.6L480.2 231.7L484.2 230.1L487.0 230.8L488.8 226.6L492.3 226.0L494.2 222.5L498.1 222.6L501.3 224.7L501.9 229.3L504.1 230.3L504.4 234.2L508.5 233.0L510.5 229.2L515.4 227.3L516.3 224.7L520.6 221.1L524.5 220.3L534.5 225.3L536.9 224.4L537.2 226.3L540.0 227.6L541.1 232.3L544.8 234.8L544.5 236.9L545.0 240.4L547.7 243.5L547.6 251.9L544.8 253.9L541.6 253.3L540.9 256.1L544.7 261.3L544.3 263.1L547.4 265.7L553.2 265.3L549.0 274.5L540.8 286.0L537.0 287.7L536.6 284.7L534.1 282.6L531.7 285.1L533.0 286.9L528.2 297.4L529.7 297.8L528.8 304.4L529.4 305.3L530.4 304.2L528.6 313.8L531.3 332.3L526.5 352.5L527.2 360.6L522.3 365.0L519.6 370.1L511.8 365.3L511.5 361.6L505.5 355.8L506.8 348.7L511.0 347.2L510.8 343.1L512.6 342.8L516.6 336.1L511.1 331.7L502.3 329.5L497.3 331.0L494.7 330.1L494.3 326.7L487.8 320.8L483.5 321.9L475.4 318.2L470.6 314.1L466.5 313.5L462.5 315.8L457.6 314.4L456.8 313.3L458.3 309.0L451.8 307.4L446.7 309.0L428.7 321.3L426.3 321.0L424.1 322.9L425.6 318.8Z","cx":489.3,"cy":280.2,"w":136,"h":150},"CE":{"nome":"Ceará","d":"M506.6 202.2L505.9 199.2L508.4 193.3L504.1 191.0L503.1 188.5L500.5 171.9L498.7 170.2L496.1 159.6L498.6 155.1L493.0 141.5L495.9 136.0L495.7 133.5L507.5 131.7L515.1 132.7L537.3 145.8L539.0 148.3L550.0 159.3L554.8 161.1L555.9 162.8L548.6 166.5L542.5 179.0L535.8 184.9L535.4 187.0L536.6 186.7L533.6 194.6L534.3 198.7L536.4 200.7L534.9 204.4L528.4 209.4L524.3 204.6L519.8 202.0Z","cx":520.3,"cy":167.0,"w":63,"h":78},"DF":{"nome":"Distrito Federal","d":"M405.8 335.0L391.6 334.9L392.7 326.6L404.0 326.7L405.7 328.1Z","cx":398.9,"cy":330.9,"w":14,"h":8},"ES":{"nome":"Espírito Santo","d":"M500.2 415.4L489.1 412.9L488.6 408.4L486.6 407.5L487.8 404.1L487.0 401.5L489.0 399.0L494.3 398.7L497.3 390.6L500.3 387.7L500.5 382.7L498.1 378.8L496.2 378.2L500.7 377.5L499.3 371.4L497.6 369.7L498.8 367.9L503.2 367.2L501.1 364.7L508.2 363.5L519.6 370.1L518.6 387.5L512.5 395.4L508.7 404.6L502.8 409.8Z","cx":504.7,"cy":389.2,"w":33,"h":52},"GO":{"nome":"Goiás","d":"M351.2 388.3L348.7 384.9L338.2 381.2L328.4 375.9L322.9 375.6L324.1 371.2L320.4 370.6L317.8 356.1L320.6 348.4L325.7 343.3L325.9 338.9L332.0 333.4L338.1 330.5L341.9 321.2L347.9 318.7L352.7 305.2L353.7 297.8L359.8 282.5L363.2 279.0L362.0 287.3L374.8 292.2L378.5 284.3L380.3 283.1L383.5 287.2L384.4 294.2L385.7 291.1L389.9 291.2L392.0 289.8L400.2 293.8L399.6 290.7L400.8 290.1L402.0 292.1L403.7 292.2L412.9 289.4L416.4 286.7L421.7 285.3L423.9 287.0L422.5 290.8L423.8 293.8L421.2 298.4L421.3 301.7L423.3 306.5L426.4 309.1L426.2 315.2L422.4 318.1L417.5 314.7L417.1 319.7L411.9 319.8L412.3 332.6L405.8 335.0L405.7 328.1L404.0 326.7L392.7 326.6L391.2 331.9L391.6 334.9L405.8 335.0L403.6 342.0L406.3 344.6L408.1 349.4L402.4 356.8L406.0 358.2L405.0 362.4L406.1 366.1L396.5 372.0L392.0 370.4L381.2 370.1L377.8 371.4L375.5 374.1L372.3 373.0L361.9 375.7Z","cx":371.5,"cy":334.7,"w":109,"h":109},"MA":{"nome":"Maranhão","d":"M384.7 171.0L398.4 159.3L401.6 158.6L405.7 151.2L409.3 147.7L411.1 140.9L412.9 139.9L416.7 132.5L415.3 130.8L418.8 127.3L419.0 123.1L421.0 121.6L422.0 116.5L420.5 115.3L422.2 114.5L423.1 107.8L425.1 106.3L433.3 109.6L435.2 115.1L439.0 111.3L444.3 115.4L443.4 116.4L445.3 115.5L447.0 120.3L443.7 123.5L445.1 125.2L448.5 122.0L449.3 125.1L447.3 125.7L446.2 128.3L444.2 137.9L448.5 134.0L451.6 126.7L453.4 127.0L452.1 131.9L456.0 128.4L463.1 127.2L464.2 125.2L470.9 126.6L481.1 131.6L487.1 131.1L487.2 135.3L481.6 141.4L477.3 141.7L470.1 153.8L471.9 157.8L470.6 162.1L472.8 168.0L468.3 177.4L468.8 181.7L472.1 184.8L471.1 191.1L463.0 193.8L459.8 191.6L454.4 192.6L450.4 197.9L444.4 202.3L442.9 201.8L433.1 206.6L431.5 213.9L425.5 225.8L428.2 234.0L426.0 247.1L420.0 244.9L417.7 240.1L415.3 238.4L416.9 234.6L414.0 233.2L411.2 228.0L409.1 227.5L411.7 224.3L413.4 218.3L417.7 217.7L417.9 211.0L414.1 210.4L410.1 212.3L403.5 204.4L402.8 200.9L399.6 199.6L402.3 196.6L404.3 187.3L403.1 174.1L397.1 169.9L389.8 168.1Z","cx":435.7,"cy":167.2,"w":103,"h":141},"MG":{"nome":"Minas Gerais","d":"M350.8 397.4L351.2 388.3L361.9 375.7L372.3 373.0L375.5 374.1L377.8 371.4L381.2 370.1L392.0 370.4L396.5 372.0L406.1 366.1L405.0 362.4L406.0 358.2L402.4 356.8L408.1 349.4L406.3 344.6L403.6 342.0L405.8 335.0L412.8 332.0L411.3 327.4L411.9 319.8L417.1 319.7L417.5 314.7L420.8 317.7L424.8 317.1L425.6 318.8L424.1 322.9L426.3 321.0L429.5 321.0L431.9 318.1L450.2 307.5L458.3 309.0L456.8 313.3L459.4 315.0L462.5 315.8L466.5 313.5L470.6 314.1L475.4 318.2L483.5 321.9L487.8 320.8L494.3 326.7L494.7 330.1L497.3 331.0L502.3 329.5L511.1 331.7L515.6 334.4L516.6 336.1L512.6 342.8L510.8 343.1L511.0 347.2L506.8 348.7L505.5 355.8L507.2 356.2L507.4 358.3L511.8 362.3L511.5 364.8L508.2 363.5L501.1 364.7L503.2 367.2L501.0 366.7L497.6 369.7L499.7 372.1L499.3 374.9L500.7 377.5L496.2 378.2L498.1 378.8L500.5 382.7L500.3 387.7L497.3 390.6L494.3 398.7L489.0 399.0L487.0 401.5L487.6 405.8L485.4 409.8L482.7 410.6L479.4 420.3L480.6 422.2L469.0 427.5L464.8 426.6L457.8 427.6L436.1 435.9L430.1 436.1L428.2 437.3L428.3 439.6L419.8 439.5L418.2 437.0L419.3 436.0L418.4 434.5L414.8 431.5L416.3 428.6L415.3 423.7L417.7 418.2L415.5 416.9L410.3 417.4L407.0 409.9L408.7 405.6L405.9 402.3L406.7 398.5L403.5 395.9L398.1 395.5L394.6 397.7L383.3 398.3L381.7 402.4L379.9 398.7L377.5 400.4L376.4 395.6L358.3 392.6Z","cx":445.0,"cy":372.0,"w":166,"h":132},"MS":{"nome":"Mato Grosso do Sul","d":"M351.2 388.3L350.8 397.4L342.8 404.4L334.0 422.2L329.8 427.6L311.7 441.9L306.1 450.7L304.2 456.9L302.4 458.0L296.7 454.4L288.2 457.5L284.9 456.5L281.4 440.2L281.9 436.9L278.5 431.3L272.6 430.6L269.5 427.7L266.8 430.2L262.3 430.7L247.1 428.2L247.2 418.8L249.0 413.3L248.0 409.6L244.0 398.4L248.5 395.5L244.5 391.9L250.6 381.2L249.6 379.2L253.9 368.4L250.1 361.1L255.8 363.2L260.1 361.1L265.1 354.6L269.7 354.7L274.7 352.6L288.4 360.3L292.6 359.8L295.6 357.7L298.2 357.6L300.2 360.1L303.8 359.4L310.8 353.7L309.7 359.6L306.4 364.1L320.1 365.4L320.4 370.6L324.1 371.2L322.9 375.6L328.4 375.9L338.2 381.2L348.7 384.9Z","cx":293.4,"cy":401.0,"w":107,"h":105},"MT":{"nome":"Mato Grosso","d":"M205.8 298.5L210.9 294.8L212.6 289.4L216.0 286.4L219.2 278.9L215.1 269.1L215.1 266.9L218.0 263.5L216.6 259.9L210.9 259.2L210.1 257.7L194.0 256.9L194.7 249.0L193.3 246.3L193.3 238.1L194.6 236.7L192.6 231.9L194.5 225.6L192.6 223.4L238.3 223.1L241.1 215.8L241.5 208.2L244.4 201.4L251.8 215.1L251.2 218.3L252.7 223.2L259.8 227.7L260.6 230.5L263.7 231.1L264.7 233.0L362.1 239.9L356.7 252.9L355.1 263.0L355.8 283.2L358.4 285.9L353.7 297.8L349.0 316.6L347.9 318.7L341.9 321.2L340.3 325.3L338.1 330.5L332.0 333.4L325.9 338.9L325.7 343.3L320.6 348.4L317.8 356.1L320.1 365.4L306.4 364.1L309.7 359.6L310.8 353.7L303.8 359.4L300.2 360.1L298.2 357.6L295.6 357.7L292.6 359.8L288.4 360.3L274.7 352.6L269.7 354.7L265.1 354.6L260.1 361.1L254.3 363.6L250.1 361.1L248.9 357.6L246.6 357.7L240.5 353.4L239.3 345.2L241.3 338.8L214.0 338.6L213.0 326.4L207.9 320.6L212.5 320.4L212.2 313.2L209.5 306.6L210.6 304.0L209.1 300.5Z","cx":277.3,"cy":287.6,"w":169,"h":164},"PA":{"nome":"Pará","d":"M233.5 85.3L232.0 68.7L234.2 70.3L238.8 69.0L238.9 66.6L241.3 64.4L245.9 65.4L246.7 63.4L252.5 62.6L255.9 58.9L259.5 57.8L263.7 59.9L269.0 58.9L276.8 60.2L277.5 57.4L274.2 54.1L276.6 50.1L280.2 51.8L291.4 48.9L293.0 51.1L295.4 51.5L294.2 57.9L295.1 61.5L300.6 61.7L304.8 65.6L307.6 67.1L311.1 66.9L312.9 69.7L314.4 69.4L314.7 74.3L319.2 77.7L319.0 82.8L320.7 87.9L322.2 91.7L326.5 94.8L328.1 102.2L329.9 102.1L330.5 105.2L332.2 106.3L337.5 106.6L335.5 110.2L332.4 109.7L325.9 112.6L332.9 113.9L336.6 113.1L352.3 103.1L353.1 104.7L351.9 105.9L355.3 115.8L359.6 119.7L365.6 116.9L369.8 118.3L375.8 115.3L371.0 129.5L373.7 127.2L377.4 118.2L380.6 116.8L384.8 111.6L388.5 113.5L390.2 111.5L388.3 109.1L388.7 106.3L393.7 100.1L402.0 99.0L404.1 100.5L404.4 98.4L413.1 100.7L416.0 103.6L425.1 106.3L423.1 107.8L422.2 114.5L420.5 115.3L422.0 116.5L421.0 121.6L419.0 123.1L418.8 127.3L415.3 130.8L416.7 132.5L412.9 139.9L411.1 140.9L409.3 147.7L405.7 151.2L401.6 158.6L398.4 159.3L384.5 170.7L390.1 172.0L392.5 174.2L391.6 180.0L389.3 186.4L386.8 187.2L385.7 190.0L377.4 196.3L375.4 204.1L377.9 209.5L376.3 216.2L373.0 222.5L365.9 230.3L362.1 239.9L268.9 234.1L260.6 230.5L259.8 227.7L252.7 223.2L251.2 218.3L251.8 215.1L239.6 193.1L270.2 124.6L268.8 121.9L265.1 122.2L265.1 120.3L260.0 116.6L251.6 113.1L240.6 104.8L239.9 102.0L235.9 99.4L235.4 95.4L233.7 94.1ZM344.4 97.4L346.9 97.1L348.3 99.0L346.6 104.4L338.3 110.8L336.7 111.0L340.6 105.4L340.6 101.9ZM388.8 92.9L389.8 94.2L387.0 99.2L387.2 101.8L381.6 111.5L379.2 111.8L377.9 110.4L377.0 113.3L373.0 111.9L371.8 115.0L368.5 116.2L364.6 114.9L359.0 116.4L356.6 114.8L354.3 107.8L354.7 106.0L357.0 105.7L355.0 105.3L353.8 102.7L356.0 92.9L361.9 90.5L371.1 92.3L377.3 91.2ZM354.2 89.4L355.9 90.8L351.8 93.8L350.1 92.2L350.8 90.4ZM373.0 87.5L374.5 87.9L374.8 89.6L370.0 90.9L368.6 89.5ZM367.4 84.1L370.1 85.4L368.0 88.6L363.9 88.2L360.6 88.1L361.6 85.2ZM360.4 79.8L360.7 84.8L359.0 88.9L356.3 87.9L357.8 84.9ZM364.1 79.1L365.0 80.7L361.7 83.2L361.9 79.7Z","cx":316.8,"cy":152.9,"w":193,"h":191},"PB":{"nome":"Paraíba","d":"M534.0 205.7L536.4 200.7L534.3 198.7L533.6 194.6L536.6 186.7L542.4 188.9L546.8 186.1L548.0 183.6L555.4 181.3L556.7 182.6L551.6 191.3L554.3 191.6L556.1 193.5L559.5 191.8L562.4 192.6L563.6 195.9L565.6 195.1L566.2 190.7L567.6 190.4L566.8 186.7L569.8 185.6L570.4 187.2L575.3 188.1L589.5 188.6L591.6 196.6L591.2 204.7L588.1 202.5L581.7 203.2L580.8 206.3L575.9 207.5L575.2 209.1L567.9 208.9L562.5 215.0L559.9 216.0L557.4 214.1L557.1 211.2L554.2 211.6L556.8 207.9L556.3 205.1L559.1 204.0L559.1 202.4L555.5 200.4L543.1 208.8L542.2 208.1L540.6 209.3L539.1 207.0L536.6 208.0Z","cx":561.8,"cy":198.0,"w":58,"h":35},"PE":{"nome":"Pernambuco","d":"M494.2 222.5L505.8 213.5L506.7 210.1L504.8 207.9L505.0 202.4L519.8 202.0L524.3 204.6L528.4 209.4L534.0 205.7L536.6 208.0L539.1 207.0L540.6 209.3L544.8 208.1L555.5 200.4L559.1 202.4L559.1 204.0L556.3 205.1L556.8 207.9L554.2 211.6L557.1 211.2L557.4 214.1L559.9 216.0L562.5 215.0L567.9 208.9L575.2 209.1L575.9 207.5L580.8 206.3L581.7 203.2L585.1 202.1L591.2 204.7L591.6 211.1L586.8 225.6L582.1 224.4L574.0 225.3L565.6 231.4L561.8 231.0L560.2 232.4L551.5 226.1L549.2 226.6L548.2 224.8L541.1 232.3L540.0 227.6L537.2 226.3L536.9 224.4L534.5 225.3L522.9 220.2L516.3 224.7L515.4 227.3L510.5 229.2L508.5 233.0L504.4 234.2L504.1 230.3L501.9 229.3L501.3 224.7L498.1 222.6Z","cx":544.3,"cy":216.6,"w":97,"h":34},"PI":{"nome":"Piauí","d":"M428.8 247.3L426.0 247.1L428.2 234.0L425.5 225.8L431.5 213.9L433.1 206.6L442.9 201.8L444.4 202.3L450.4 197.9L454.4 192.6L459.8 191.6L463.0 193.8L471.1 191.1L472.1 184.8L468.8 181.7L468.3 177.4L472.8 168.0L470.6 162.1L471.9 157.8L470.1 153.8L477.3 141.7L481.6 141.4L484.8 138.4L487.2 135.3L487.1 131.1L490.2 132.9L495.7 133.5L495.9 136.0L493.0 141.5L497.9 152.9L497.6 156.7L496.3 161.3L498.7 170.2L500.5 171.9L503.1 188.5L504.1 191.0L508.4 193.3L505.9 199.2L506.6 202.2L504.3 202.8L504.8 207.9L506.7 210.1L505.8 213.5L494.2 222.5L492.3 226.0L488.8 226.6L487.0 230.8L484.2 230.1L480.2 231.7L475.6 235.6L472.1 235.4L468.0 232.7L464.3 233.3L463.2 231.6L457.8 233.5L459.8 239.3L459.4 242.8L456.3 248.9L453.2 251.3L448.8 251.3L443.3 255.4L439.5 256.1L435.4 254.3L431.1 247.4Z","cx":470.1,"cy":202.4,"w":83,"h":125},"PR":{"nome":"Paraná","d":"M302.4 458.0L304.2 456.9L306.1 450.7L311.7 441.9L321.7 435.3L332.6 436.4L334.8 434.6L340.4 436.8L345.4 436.5L352.5 439.2L353.9 441.1L366.0 440.6L371.0 445.9L371.6 455.2L377.1 462.5L376.1 467.5L386.3 467.7L388.1 468.7L387.0 473.5L389.3 472.0L392.0 472.8L394.0 476.2L392.4 479.0L392.6 477.4L389.4 476.8L388.3 479.4L384.5 478.3L385.1 480.2L389.4 481.8L387.3 485.2L385.5 485.6L386.7 487.8L378.9 487.9L373.2 491.4L366.4 488.2L360.1 489.3L357.5 488.4L354.7 491.5L349.6 491.6L347.0 493.3L347.1 497.3L344.4 498.7L343.2 497.2L335.7 496.9L332.8 494.9L310.9 491.9L307.6 482.9L305.8 481.5L296.8 481.5L299.5 474.5Z","cx":341.4,"cy":467.0,"w":97,"h":64},"RJ":{"nome":"Rio de Janeiro","d":"M443.3 447.3L442.1 445.0L443.1 441.8L450.9 439.2L452.5 437.3L451.8 435.7L445.5 435.8L442.6 432.8L457.8 427.6L464.8 426.6L469.0 427.5L480.6 422.2L479.4 420.3L482.7 410.6L486.8 407.8L488.6 408.4L489.1 412.9L495.7 414.7L500.2 415.4L499.0 419.0L499.7 426.5L489.2 431.3L485.1 435.5L485.7 438.7L484.2 441.1L470.5 441.4L467.6 437.7L466.3 438.8L466.6 441.8L456.5 443.5L455.4 442.8L459.8 442.1L457.0 440.5L445.5 442.8L445.0 445.1L446.5 446.1ZM452.7 444.5L451.7 444.8L450.2 445.2L449.6 444.6L450.9 443.7L451.4 443.0L451.7 443.2L452.2 443.6L453.1 444.1L453.5 444.5L452.7 444.5Z","cx":474.9,"cy":429.4,"w":58,"h":40},"RN":{"nome":"Rio Grande do Norte","d":"M536.6 186.7L535.4 187.0L535.8 184.9L542.5 179.0L548.6 166.5L555.9 162.8L556.7 164.2L565.4 167.0L574.5 166.4L580.9 167.5L583.3 169.4L589.5 188.6L575.3 188.1L570.4 187.2L569.8 185.6L566.8 186.7L566.7 192.9L563.6 195.9L562.4 192.6L559.5 191.8L556.1 193.5L554.3 191.6L551.6 191.3L556.7 181.7L548.0 183.6L546.8 186.1L542.4 188.9Z","cx":564.0,"cy":178.4,"w":54,"h":33},"RO":{"nome":"Rondônia","d":"M117.9 241.1L114.9 239.8L119.7 236.7L121.3 233.2L128.2 233.3L130.7 235.6L138.8 230.9L140.8 233.6L145.4 226.7L155.3 226.0L155.1 222.1L157.0 222.1L158.2 219.8L157.1 218.4L163.1 214.1L163.9 211.6L174.5 211.8L178.8 217.1L181.3 217.5L184.9 223.4L188.0 225.0L191.0 222.1L194.2 224.6L192.6 231.9L194.6 236.7L193.3 238.1L193.3 246.3L194.7 249.0L194.0 256.9L210.1 257.7L210.9 259.2L216.6 259.9L218.0 263.5L215.1 266.9L215.1 269.1L217.6 273.8L219.2 278.9L216.0 286.4L212.6 289.4L210.9 294.8L205.8 298.5L200.6 295.9L190.0 296.4L185.1 290.8L175.4 288.3L170.9 283.3L166.8 283.4L161.7 280.3L157.9 281.1L150.8 279.8L149.4 276.9L142.2 272.6L140.8 269.0L139.4 269.2L136.3 261.4L137.1 256.0L135.5 250.1L137.7 244.5L136.2 237.9Z","cx":174.1,"cy":256.4,"w":104,"h":87},"RR":{"nome":"Roraima","d":"M233.5 85.3L216.2 85.3L212.0 92.4L210.8 96.7L211.6 99.6L205.7 101.8L202.7 97.3L198.4 96.4L193.8 99.9L192.5 111.0L188.6 110.1L186.4 106.3L179.3 100.6L182.2 98.6L181.3 94.0L178.3 89.5L178.9 77.5L180.2 76.4L177.5 67.0L175.1 64.1L176.3 58.8L166.1 54.6L166.1 51.7L156.3 50.3L156.9 47.7L153.8 39.5L153.7 33.7L144.8 23.8L154.2 25.4L156.7 28.4L158.3 28.4L166.9 28.2L172.4 33.6L174.1 33.6L175.4 32.3L176.2 27.0L180.7 24.9L184.5 25.8L189.5 24.3L197.5 19.4L201.2 19.3L207.3 13.6L205.6 8.9L214.5 8.3L216.8 10.7L214.4 19.1L221.0 21.5L220.5 23.8L223.3 28.3L218.8 33.6L216.7 47.4L218.3 52.5L220.3 53.8L220.3 59.6L221.6 61.9L228.1 67.6L232.0 68.7Z","cx":195.7,"cy":57.1,"w":89,"h":103},"RS":{"nome":"Rio Grande do Sul","d":"M307.0 505.8L311.7 506.6L315.7 504.6L317.5 506.0L333.7 507.7L337.7 511.2L341.1 511.0L349.0 515.7L357.0 524.6L370.0 526.8L366.3 530.9L365.5 535.6L363.1 538.4L364.8 539.5L364.4 537.8L366.3 537.0L369.9 539.0L354.5 565.8L348.5 572.1L335.2 581.9L334.8 581.1L334.9 577.5L337.4 578.1L340.6 576.6L346.7 572.1L348.3 566.6L351.0 566.2L351.6 563.3L355.3 560.2L354.9 555.9L356.9 556.1L357.2 553.3L350.3 555.1L346.3 549.9L346.5 553.1L348.4 555.0L346.5 560.9L345.4 559.8L343.8 565.6L336.9 570.0L334.0 575.4L332.9 578.4L333.9 582.7L326.1 597.6L315.0 606.8L313.0 605.5L313.0 598.1L319.0 591.4L311.9 586.3L309.6 581.0L302.7 577.9L297.3 572.2L288.5 569.0L282.1 562.5L279.1 565.3L276.1 566.0L275.5 561.3L263.8 551.0L259.5 551.6L258.1 553.8L252.2 552.3L262.2 543.2L277.8 524.4L280.9 524.5L280.3 521.8L289.6 516.6L293.7 511.8L301.1 509.8Z","cx":316.1,"cy":545.4,"w":118,"h":102},"SC":{"nome":"Santa Catarina","d":"M310.9 491.9L332.8 494.9L335.7 496.9L343.2 497.2L344.4 498.7L347.1 497.3L347.0 493.3L349.6 491.6L354.7 491.5L357.5 488.4L360.1 489.3L366.4 488.2L373.2 491.4L378.9 487.9L386.7 487.8L386.2 490.7L384.3 492.1L385.7 494.2L385.3 498.8L387.2 506.3L385.8 511.9L386.2 519.8L383.5 527.5L376.5 532.1L369.9 539.0L366.3 537.0L364.4 537.8L364.8 539.5L363.1 538.4L365.5 535.6L366.3 530.9L370.0 526.8L357.0 524.6L349.0 515.7L341.1 511.0L337.7 511.2L333.7 507.7L317.5 506.0L315.7 504.6L311.7 506.6L307.0 505.8L310.2 501.5ZM388.5 510.0L389.8 510.3L388.2 515.1L387.1 515.8L387.3 512.2ZM386.4 494.3L385.5 492.4L387.4 490.6L387.5 492.8Z","cx":358.1,"cy":507.2,"w":80,"h":52},"SE":{"nome":"Sergipe","d":"M553.2 265.3L549.5 266.2L544.9 263.8L540.8 255.0L541.6 253.3L544.8 253.9L547.6 251.9L547.7 243.5L544.0 238.1L544.8 234.8L553.0 238.9L559.0 241.6L568.0 249.8L560.2 254.9L556.6 258.7L554.6 263.4L554.0 261.5Z","cx":552.8,"cy":251.1,"w":27,"h":31},"SP":{"nome":"São Paulo","d":"M319.2 436.4L329.8 427.6L334.0 422.2L342.8 404.4L358.3 392.6L376.4 395.6L377.5 400.4L379.9 398.7L381.7 402.4L383.3 398.3L394.6 397.7L398.1 395.5L403.5 395.9L406.7 398.5L405.9 402.3L408.7 405.6L407.0 409.9L410.3 417.4L415.5 416.9L417.7 418.2L415.3 423.7L416.3 428.6L414.8 431.5L418.4 434.5L419.3 436.0L418.2 437.0L419.8 439.5L428.3 439.6L428.2 437.3L430.7 436.1L434.0 436.5L442.6 432.8L445.5 435.8L451.8 435.7L452.5 437.3L450.9 439.2L443.1 441.8L442.1 445.0L443.3 447.3L435.3 451.1L433.2 454.2L425.6 454.1L412.3 460.9L395.6 473.2L396.8 473.7L396.5 475.2L394.3 477.1L392.0 472.8L389.3 472.0L387.0 473.5L388.1 468.7L376.1 467.5L377.1 462.5L371.6 455.2L371.0 445.9L366.0 440.6L353.9 441.1L352.5 439.2L345.4 436.5L340.4 436.8L334.8 434.6L332.6 436.4L326.7 435.3ZM436.4 453.9L435.6 456.0L433.4 455.7L435.6 453.1Z","cx":384.5,"cy":430.5,"w":133,"h":84},"TO":{"nome":"Tocantins","d":"M362.1 239.9L365.9 230.3L373.0 222.5L376.3 216.2L377.9 209.5L375.4 204.1L377.4 196.3L385.7 190.0L386.8 187.2L389.3 186.4L391.6 176.6L393.0 175.0L390.1 172.0L384.7 171.0L389.8 168.1L397.1 169.9L403.1 174.1L404.3 187.3L402.3 196.6L399.6 199.6L402.8 200.9L403.5 204.4L410.1 212.3L414.1 210.4L417.9 211.0L417.7 217.7L413.4 218.3L411.7 224.3L409.1 227.5L411.2 228.0L414.0 233.2L416.9 234.6L415.3 238.4L417.7 240.1L418.2 242.3L420.0 244.9L428.8 247.3L420.7 253.9L421.5 256.3L419.7 257.2L416.7 262.5L418.8 265.3L424.0 266.9L421.1 269.4L424.0 271.9L420.2 275.0L420.5 279.5L422.8 280.7L421.7 285.3L403.7 292.2L402.0 292.1L400.8 290.1L399.6 290.7L400.2 293.8L392.0 289.8L389.9 291.2L385.7 291.1L384.4 294.2L383.5 287.2L380.3 283.1L378.5 284.3L374.8 292.2L362.0 287.3L363.2 279.0L358.4 285.9L355.8 283.2L355.1 263.0L356.7 252.9Z","cx":390.5,"cy":244.5,"w":74,"h":126}}};
+  return { UF_DO_DDD, NOME_UF, REGIOES, REGIAO_DA_UF, UFS, ddd, ufDoTelefone, agregar, faixas, faixaDe, MAPA };
 })();
 
 
@@ -1523,6 +2011,8 @@ const LEITOR_XLSX = (() => {
   // ---------- Estado ----------
   const estado = {
     leads: [], vendas: [], metas: {}, equipe: [], tela: "hoje", dono: "meus", especial: null,
+    abaPainel: "geral", metricaMapa: "valor", ufSelecionada: null, rankingCompleto: false,
+    campanhas: [], modelos: [], disparosProntos: null, vistaDisparos: "campanhas",
     limiteLeads: 50, limiteVendas: 100, atualizadoEm: null, idsLeads: null, carregando: false,
     selecionadas: new Set(), painel: null
   };
@@ -1560,13 +2050,19 @@ const LEITOR_XLSX = (() => {
     return lead.origem || "Não informada";
   }
   const proximoDe = (lead) => diaDaData(lead.data_proximo_contato);
+  const MINUSCULAS = new Set(["da", "das", "de", "do", "dos", "e"]);
+  function nomeBonito(nome) {
+    return String(nome || "").trim().toLowerCase().split(/\s+/).filter(Boolean)
+      .map((p, i) => (i > 0 && MINUSCULAS.has(p) ? p : p.charAt(0).toUpperCase() + p.slice(1))).join(" ");
+  }
+  const primeiroNome = (nome) => nomeBonito(String(nome || "").trim().split(/\s+/)[0] || "");
   const doDono = (lead) => estado.dono === "todos" || !lead.responsavel || lead.responsavel === usuarioNome();
   const podeContatar = (lead) => !lead.nao_contatar;
   function linkWhatsApp(lead) {
     let d = digitos(lead.telefone);
     if (d.length > 11 && d.startsWith("55")) d = d.slice(2);
     if (d.length < 10) return "";
-    const primeiro = String(lead.nome || "").trim().split(/\s+/)[0] || "";
+    const primeiro = primeiroNome(lead.nome);
     const msg = `Olá, ${primeiro}! Aqui é ${usuarioNome()}, da Azul Empréstimos. Vi seu pedido de ${produtoDe(lead).toLowerCase()} e vou te ajudar com a simulação.`;
     return `https://wa.me/55${d}?text=${encodeURIComponent(msg)}`;
   }
@@ -1775,10 +2271,11 @@ const LEITOR_XLSX = (() => {
     estado.carregando = true;
     if (!silencioso) $("#carregando").hidden = false;
     try {
-      const [leads, vendas, metas] = await Promise.all([
+      const [leads, vendas, metas, disparos] = await Promise.all([
         lerTudo("leads_azul", "select=*&order=created_at.desc"),
         lerTudo("vendas", "select=*&order=data.desc,id.desc"),
-        rest("metas?select=mes,valor")
+        rest("metas?select=mes,valor"),
+        carregarDisparos()
       ]);
       if (estado.idsLeads) {
         const novos = leads.filter((l) => !estado.idsLeads.has(l.id)).length;
@@ -1788,6 +2285,8 @@ const LEITOR_XLSX = (() => {
       estado.leads = leads;
       estado.vendas = vendas.map(normalizarVenda);
       estado.metas = Object.fromEntries((metas || []).map((m) => [String(m.mes).slice(0, 10), Number(m.valor)]));
+      if (disparos) { estado.campanhas = disparos.campanhas; estado.modelos = disparos.modelos; estado.disparosProntos = true; }
+      else estado.disparosProntos = false;
       estado.atualizadoEm = new Date();
       $("#faixaErro").hidden = true;
       renderizar();
@@ -1816,9 +2315,15 @@ const LEITOR_XLSX = (() => {
     leads: ["Leads", "Todos os clientes, com busca e filtros."],
     funil: ["Funil", "Os leads em cada etapa da venda."],
     vendas: ["Vendas", "Cada linha é um contrato, com as mesmas colunas da planilha."],
-    painel: ["Painel", "Vendas, comissões e projeção, com as contas da planilha."]
+    painel: ["Painel", "Vendas, comissões, projeção e mapa do Brasil, com as contas da planilha."],
+    disparos: ["Disparos", "Mensagens para muitos leads e clientes de uma vez: WhatsApp, e-mail e SMS."]
   };
-  const telaDoEndereco = () => { const h = location.hash.replace("#", ""); return TITULOS[h] ? h : "hoje"; };
+  const telaDoEndereco = () => {
+    const h = location.hash.replace("#", "");
+    if (h === "painel-mapa") { estado.abaPainel = "mapa"; return "painel"; }
+    if (h === "painel") estado.abaPainel = "geral";
+    return TITULOS[h] ? h : "hoje";
+  };
   function mudarTela(tela, gravar = true) {
     estado.tela = tela;
     Object.keys(TITULOS).forEach((t) => { $("#tela-" + t).hidden = t !== tela; });
@@ -1826,7 +2331,8 @@ const LEITOR_XLSX = (() => {
     $$("[data-so]").forEach((b) => { b.hidden = !b.dataset.so.split(" ").includes(tela); });
     $("#titulo").textContent = TITULOS[tela][0];
     $("#subtitulo").textContent = TITULOS[tela][1];
-    if (gravar && location.hash !== "#" + tela) history.pushState(null, "", "#" + tela);
+    const endereco = tela === "painel" && estado.abaPainel === "mapa" ? "painel-mapa" : tela;
+    if (gravar && location.hash !== "#" + endereco) history.pushState(null, "", "#" + endereco);
     renderizar();
     window.scrollTo(0, 0);
   }
@@ -1841,6 +2347,7 @@ const LEITOR_XLSX = (() => {
     if (estado.tela === "funil") renderizarFunil();
     if (estado.tela === "vendas") renderizarVendas();
     if (estado.tela === "painel") renderizarPainel();
+    if (estado.tela === "disparos") renderizarDisparos();
   }
 
   // ======================================================================================
@@ -1885,6 +2392,8 @@ const LEITOR_XLSX = (() => {
     $$("[data-contador]").forEach((c) => { c.textContent = total > 99 ? "99+" : String(total); c.hidden = total === 0; });
     const aguardando = estado.vendas.filter((v) => !v.pago).length;
     $$("[data-aguardando]").forEach((c) => { c.textContent = aguardando > 99 ? "99+" : String(aguardando); c.hidden = aguardando === 0; c.title = "Vendas aguardando o banco"; });
+    const abertas = estado.campanhas.filter((c) => c.status === "aberta").length;
+    $$("[data-campanhas-abertas]").forEach((c) => { c.textContent = String(abertas); c.hidden = abertas === 0; c.title = "Campanhas com envios pendentes"; });
   }
   function itemFila(lead, tipo) {
     let quando = "", classe = "";
@@ -2112,6 +2621,7 @@ const LEITOR_XLSX = (() => {
     if (!titulo) {
       const tipo = String(h.tipo_evento || "").toUpperCase();
       if (tipo === "CADASTRO") titulo = "Lead cadastrado";
+      else if (tipo === "MENSAGEM") titulo = "Mensagem enviada";
       else if (anterior && novo && anterior !== novo) titulo = `${anterior} → ${novo}`;
       else if (h.observacao) titulo = "Anotação";
       else titulo = novo ? `Atualizado (${novo})` : "Atualizado";
@@ -2249,14 +2759,20 @@ const LEITOR_XLSX = (() => {
   // ======================================================================================
   // Vendas: a planilha VENDAS dentro do sistema
   // ======================================================================================
-  const filtroVendas = { mes: null, produto: "", banco: "", pago: "" };
+  const filtroVendas = { mes: null, produto: "", banco: "", pago: "", uf: "" };
+  // Mês que abre por padrão: o atual; se ele ainda não tem venda, o último mês com venda.
+  function mesPadrao() {
+    const atual = hoje().slice(0, 7);
+    if (!estado.vendas.length || estado.vendas.some((v) => v.data.slice(0, 7) === atual)) return atual;
+    return estado.vendas.map((v) => v.data.slice(0, 7)).sort().pop();
+  }
   const rotuloMes = (iso) => { const [a, m] = iso.split("-").map(Number); return `${NOMES_MES[m - 1].charAt(0).toUpperCase() + NOMES_MES[m - 1].slice(1)}/${a}`; };
   function bancosConhecidos() {
     return [...new Set(BANCOS_PLANILHA.concat(estado.vendas.map((v) => v.banco)).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
   }
   function preencherFiltrosVendas() {
     const meses = [...new Set(estado.vendas.map((v) => v.data.slice(0, 7)).concat([hoje().slice(0, 7)]))].sort().reverse();
-    if (filtroVendas.mes === null) filtroVendas.mes = hoje().slice(0, 7);
+    if (filtroVendas.mes === null) filtroVendas.mes = mesPadrao();
     $("#vMes").innerHTML = `<option value="">Todos os meses</option>` + meses.map((m) => `<option value="${m}">${esc(rotuloMes(m + "-01"))}</option>`).join("");
     $("#vMes").value = filtroVendas.mes;
     $("#vProduto").innerHTML = `<option value="">Todos os produtos</option>` + PRODUTOS_VENDA.map((p) => `<option value="${p}">${esc(p)}</option>`).join("");
@@ -2266,6 +2782,10 @@ const LEITOR_XLSX = (() => {
     $("#vBanco").innerHTML = `<option value="">Todos os bancos</option>` + usados.map((b) => `<option>${esc(b)}</option>`).join("");
     $("#vBanco").value = filtroVendas.banco;
     $("#vPago").value = filtroVendas.pago;
+    const ufsComVenda = [...new Set(estado.vendas.map((v) => GEO.ufDoTelefone(v.telefone)).filter(Boolean))].sort();
+    if (filtroVendas.uf && filtroVendas.uf !== "__sem" && !ufsComVenda.includes(filtroVendas.uf)) ufsComVenda.push(filtroVendas.uf);
+    $("#vUF").innerHTML = `<option value="">Todos os estados</option>` + ufsComVenda.map((uf) => `<option value="${uf}">${esc(GEO.NOME_UF[uf])}</option>`).join("") + `<option value="__sem">Sem telefone com DDD</option>`;
+    $("#vUF").value = filtroVendas.uf;
     $("#listaBancos").innerHTML = bancosConhecidos().map((b) => `<option value="${esc(b)}"></option>`).join("");
   }
   function vendasFiltradas() {
@@ -2277,6 +2797,10 @@ const LEITOR_XLSX = (() => {
       if (filtroVendas.banco && v.banco !== filtroVendas.banco) return false;
       if (filtroVendas.pago === "sim" && !v.pago) return false;
       if (filtroVendas.pago === "nao" && v.pago) return false;
+      if (filtroVendas.uf) {
+        const uf = GEO.ufDoTelefone(v.telefone);
+        if (filtroVendas.uf === "__sem" ? uf : uf !== filtroVendas.uf) return false;
+      }
       if (busca) {
         const achouTexto = semAcento(`${v.cliente} ${v.email || ""} ${v.obs || ""}`).includes(busca);
         if (!achouTexto && !(buscaNum.length >= 3 && `${v.cpf || ""} ${v.telefone || ""}`.includes(buscaNum))) return false;
@@ -2285,7 +2809,7 @@ const LEITOR_XLSX = (() => {
     });
   }
   function abrirVendasCom(filtros) {
-    Object.assign(filtroVendas, filtros);
+    Object.assign(filtroVendas, { uf: "" }, filtros);
     $("#vBusca").value = "";
     estado.limiteVendas = 100;
     mudarTela("vendas");
@@ -2329,8 +2853,8 @@ const LEITOR_XLSX = (() => {
     $("#btnMaisVendas").hidden = lista.length <= estado.limiteVendas;
     atualizarSelecao();
   }
-  ["#vMes", "#vProduto", "#vBanco", "#vPago"].forEach((s) => $(s).addEventListener("change", () => {
-    filtroVendas.mes = $("#vMes").value; filtroVendas.produto = $("#vProduto").value; filtroVendas.banco = $("#vBanco").value; filtroVendas.pago = $("#vPago").value;
+  ["#vMes", "#vProduto", "#vBanco", "#vPago", "#vUF"].forEach((s) => $(s).addEventListener("change", () => {
+    filtroVendas.mes = $("#vMes").value; filtroVendas.produto = $("#vProduto").value; filtroVendas.banco = $("#vBanco").value; filtroVendas.pago = $("#vPago").value; filtroVendas.uf = $("#vUF").value;
     estado.limiteVendas = 100; renderizarVendas();
   }));
   $("#vBusca").addEventListener("input", () => { estado.limiteVendas = 100; renderizarVendas(); });
@@ -2706,25 +3230,41 @@ const LEITOR_XLSX = (() => {
   const filtroPainel = { ano: null, mes: null, produto: "", banco: "" };
   function preencherFiltrosPainel() {
     const anoAtual = Number(hoje().slice(0, 4));
-    if (filtroPainel.ano === null) { filtroPainel.ano = anoAtual; filtroPainel.mes = Number(hoje().slice(5, 7)); }
+    if (filtroPainel.ano === null) { const m = mesPadrao(); filtroPainel.ano = Number(m.slice(0, 4)); filtroPainel.mes = Number(m.slice(5, 7)); }
     const anos = [...new Set(estado.vendas.map((v) => Number(v.data.slice(0, 4))).concat([anoAtual, filtroPainel.ano]))].sort((a, b) => b - a);
     $("#pAno").innerHTML = anos.map((a) => `<option>${a}</option>`).join("");
     $("#pAno").value = String(filtroPainel.ano);
-    $("#pMes").innerHTML = `<option value="0">Todos os meses</option>` + NOMES_MES.map((m, i) => `<option value="${i + 1}">${m.charAt(0).toUpperCase() + m.slice(1)}</option>`).join("");
+    $("#pMes").innerHTML = `<option value="0">Ano inteiro</option>` + NOMES_MES.map((m, i) => `<option value="${i + 1}">${m.charAt(0).toUpperCase() + m.slice(1)}</option>`).join("");
     $("#pMes").value = String(filtroPainel.mes);
     $("#pProduto").innerHTML = `<option value="">Todos</option>` + PRODUTOS_VENDA.map((p) => `<option>${p}</option>`).join("");
     $("#pProduto").value = filtroPainel.produto;
     const bancos = [...new Set(estado.vendas.map((v) => v.banco))].sort((a, b) => a.localeCompare(b, "pt-BR"));
     $("#pBanco").innerHTML = `<option value="">Todos</option>` + bancos.map((b) => `<option>${esc(b)}</option>`).join("");
     $("#pBanco").value = filtroPainel.banco;
-    const padrao = filtroPainel.ano === anoAtual && filtroPainel.mes === Number(hoje().slice(5, 7)) && !filtroPainel.produto && !filtroPainel.banco;
+    const m = mesPadrao();
+    const padrao = filtroPainel.ano === Number(m.slice(0, 4)) && filtroPainel.mes === Number(m.slice(5, 7)) && !filtroPainel.produto && !filtroPainel.banco;
+    $("#pLimpar").textContent = m === hoje().slice(0, 7) ? "Voltar para este mês" : "Voltar para o último mês com venda";
     $("#pLimpar").hidden = padrao;
   }
   ["#pAno", "#pMes", "#pProduto", "#pBanco"].forEach((s) => $(s).addEventListener("change", () => {
     filtroPainel.ano = Number($("#pAno").value); filtroPainel.mes = Number($("#pMes").value);
     filtroPainel.produto = $("#pProduto").value; filtroPainel.banco = $("#pBanco").value;
+    estado.ufSelecionada = null;
     renderizarPainel();
   }));
+  $$("[data-aba-painel]").forEach((b) => b.addEventListener("click", () => mudarAbaPainel(b.dataset.abaPainel)));
+  $(".abas-painel").addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    mudarAbaPainel(estado.abaPainel === "geral" ? "mapa" : "geral");
+    $(`[data-aba-painel="${estado.abaPainel}"]`).focus();
+  });
+  function mudarAbaPainel(aba) {
+    if (aba === estado.abaPainel) return;
+    estado.abaPainel = aba;
+    history.pushState(null, "", aba === "mapa" ? "#painel-mapa" : "#painel");
+    renderizarPainel();
+  }
   $("#pLimpar").addEventListener("click", () => { filtroPainel.ano = null; filtroPainel.produto = ""; filtroPainel.banco = ""; renderizarPainel(); });
 
   function delta(valor, texto) {
@@ -2734,6 +3274,13 @@ const LEITOR_XLSX = (() => {
   }
   function renderizarPainel() {
     preencherFiltrosPainel();
+    const mapa = estado.abaPainel === "mapa";
+    $$("[data-aba-painel]").forEach((b) => { const ativo = b.dataset.abaPainel === estado.abaPainel; b.setAttribute("aria-selected", String(ativo)); b.tabIndex = ativo ? 0 : -1; });
+    $("#painelGeral").hidden = mapa;
+    $("#painelMapa").hidden = !mapa;
+    if (mapa) renderizarMapa(); else renderizarVisaoGeral();
+  }
+  function renderizarVisaoGeral() {
     const f = filtroPainel;
     const r = CALC.calcular(estado.vendas, { ano: f.ano, mes: f.mes, produto: f.produto, banco: f.banco }, hoje(), estado.metas[mesAtualIso()]);
     estado.painel = r;
@@ -3039,6 +3586,746 @@ const LEITOR_XLSX = (() => {
   }
   let esperaResize = null;
   window.addEventListener("resize", () => { clearTimeout(esperaResize); esperaResize = setTimeout(desenharGraficos, 150); });
+
+    // ======================================================================================
+  // Painel · Mapa do Brasil (estado e região pelo DDD do telefone do cliente)
+  // ======================================================================================
+  // Rampa sequencial de um tom (claro → escuro) e cinza neutro para quem não vendeu.
+  const CORES_MAPA = ["#D6E5FB", "#A6C7F3", "#6C9FE6", "#3574D6", "#134AA8"];
+  const COR_SEM_VENDA = "#E9EEF5";
+  const TEXTO_NA_COR = ["#0B1F3A", "#0B1F3A", "#0B1F3A", "#FFFFFF", "#FFFFFF"];
+  const METRICAS = {
+    valor: { nome: "Valor vendido", de: (x) => x.valor, fmt: (v) => moeda(v), curto: (v) => "R$ " + curto(v) },
+    n: { nome: "Nº de vendas", de: (x) => x.n, fmt: (v) => plural(v, "venda", "vendas"), curto: (v) => String(v) },
+    comissao: { nome: "Comissão recebida", de: (x) => x.comissao, fmt: (v) => moeda(v), curto: (v) => "R$ " + curto(v) }
+  };
+  const nomeRegiao = (id) => (GEO.REGIOES.find((r) => r.id === id) || {}).nome || id;
+  let mapaSvg = null;
+
+  function montarMapa() {
+    const M = GEO.MAPA;
+    const svg = el("svg", { viewBox: M.viewBox, role: "group", "aria-label": "Mapa do Brasil com as vendas por estado" });
+    const camada = el("g", { class: "estados" }, svg);
+    Object.entries(M.estados).forEach(([uf, e]) => {
+      el("path", { d: e.d, class: "uf", "data-uf": uf, tabindex: 0, role: "button" }, camada);
+    });
+    const rotulos = el("g", { class: "rotulos", "aria-hidden": "true" }, svg);
+    Object.entries(M.estados).forEach(([uf, e]) => {
+      if (e.w < 22 || e.h < 14) return;
+      const t = el("text", { x: e.cx, y: e.cy + 4, "text-anchor": "middle", "data-uf": uf }, rotulos);
+      t.textContent = uf;
+    });
+    const dicaDo = (alvo, ev) => {
+      const uf = alvo.dataset.uf, r = estado.mapa;
+      if (!r) return;
+      const x = r.porUF[uf];
+      const b = alvo.getBoundingClientRect();
+      const linhas = x.n
+        ? [{ cor: CORES_MAPA[3], valor: moeda(x.valor), nome: "vendido" },
+           { cor: CORES_MAPA[1], valor: plural(x.n, "venda", "vendas"), nome: pct(x.part) + " do valor com DDD" },
+           { cor: "#C9D6E8", valor: x.produtoLider, nome: "produto que mais vende" }]
+        : [{ cor: COR_SEM_VENDA, valor: "Sem vendas", nome: "no período" }];
+      mostrarDica(ev && ev.clientX !== undefined ? ev.clientX : b.left + b.width / 2, ev && ev.clientY !== undefined ? ev.clientY : b.top + 10, GEO.NOME_UF[uf], linhas);
+    };
+    camada.addEventListener("pointermove", (ev) => { if (ev.target.dataset.uf) dicaDo(ev.target, ev); });
+    camada.addEventListener("pointerleave", esconderDica);
+    camada.addEventListener("focusin", (ev) => dicaDo(ev.target));
+    camada.addEventListener("focusout", esconderDica);
+    camada.addEventListener("click", (ev) => { if (ev.target.dataset.uf) escolherUF(ev.target.dataset.uf); });
+    camada.addEventListener("keydown", (ev) => {
+      if ((ev.key === "Enter" || ev.key === " ") && ev.target.dataset.uf) { ev.preventDefault(); escolherUF(ev.target.dataset.uf); }
+    });
+    return svg;
+  }
+
+  function escolherUF(uf) {
+    const r = estado.mapa;
+    if (!r || !r.porUF[uf] || !r.porUF[uf].n) { estado.ufSelecionada = null; }
+    else estado.ufSelecionada = estado.ufSelecionada === uf ? null : uf;
+    esconderDica();
+    pintarMapa();
+    desenharRanking();
+    if (estado.ufSelecionada && window.matchMedia("(max-width:1180px)").matches) $("#mRanking").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderizarMapa() {
+    const f = filtroPainel;
+    const r = GEO.agregar(estado.vendas, { ano: f.ano, mes: f.mes, produto: f.produto, banco: f.banco });
+    estado.mapa = r;
+    if (estado.ufSelecionada && !r.porUF[estado.ufSelecionada].n) estado.ufSelecionada = null;
+    const periodo = f.mes ? `${NOMES_MES[f.mes - 1]} de ${f.ano}` : `${f.ano}`;
+    const recorte = [f.produto, f.banco].filter(Boolean).join(" · ");
+
+    // Ladrilhos
+    $("#mEstados").textContent = `${r.estadosComVenda} de 27`;
+    $("#mEstadosSub").textContent = r.total.n ? `Em ${periodo}${recorte ? " · " + recorte : ""}` : "Nenhuma venda no período";
+    const regLider = r.regioesOrdem.find((id) => r.porRegiao[id].n);
+    $("#mRegiaoLider").textContent = regLider ? nomeRegiao(regLider) : "—";
+    $("#mRegiaoSub").textContent = regLider ? `${pct(r.porRegiao[regLider].part)} do valor com DDD` : "Sem vendas com DDD";
+    const ufLider = r.ranking[0];
+    $("#mUfLider").textContent = ufLider ? GEO.NOME_UF[ufLider] : "—";
+    $("#mUfSub").textContent = ufLider ? `${moeda(r.porUF[ufLider].valor)} · ${plural(r.porUF[ufLider].n, "venda", "vendas")}` : "Sem vendas com DDD";
+    $("#mSemDDD").textContent = r.semDDD.n.toLocaleString("pt-BR");
+    $("#mSemDDDSub").textContent = r.total.n
+      ? (r.semDDD.n ? `${pct(r.semDDD.n / r.total.n)} das vendas ficam fora do mapa` : "Todas as vendas têm DDD")
+      : "Nenhuma venda no período";
+
+    // Mapa (montado uma vez, depois só repinta)
+    if (!mapaSvg) { mapaSvg = montarMapa(); $("#mapaArea").replaceChildren(mapaSvg); }
+    $$("[data-metrica]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.metrica === estado.metricaMapa)));
+    $("#mapaSub").textContent = `${METRICAS[estado.metricaMapa].nome} por estado, pelo DDD do telefone do cliente.`;
+    pintarMapa();
+    desenharRanking();
+    desenharRegioes();
+    desenharMatriz();
+    const nota = $("#mapaNota");
+    if (r.semDDD.n) {
+      nota.innerHTML = `${esc(plural(r.semDDD.n, "venda", "vendas"))} sem telefone com DDD (${esc(moeda(r.semDDD.valor))}) não entram no mapa. <button type="button" class="link" id="mVerSemDDD">Ver essas vendas</button> para completar o telefone.`;
+      $("#mVerSemDDD").addEventListener("click", () => abrirVendasCom({ mes: f.mes ? `${f.ano}-${pad(f.mes)}` : "", produto: f.produto, banco: f.banco, pago: "", uf: "__sem" }));
+    } else nota.textContent = r.total.n ? "Todas as vendas do período têm telefone com DDD." : "";
+    if (!$("#mapaTabela").hidden) desenharTabelaMapa();
+  }
+
+  function pintarMapa() {
+    const r = estado.mapa, m = METRICAS[estado.metricaMapa];
+    const valores = GEO.UFS.map((uf) => m.de(r.porUF[uf]));
+    const quebras = GEO.faixas(valores, 5);
+    // Com menos de 5 faixas, usa os tons mais fortes da rampa para manter o contraste
+    const tons = CORES_MAPA.slice(CORES_MAPA.length - quebras.length);
+    const textos = TEXTO_NA_COR.slice(TEXTO_NA_COR.length - quebras.length);
+    const camada = mapaSvg.querySelector(".estados");
+    $$("path.uf", mapaSvg).forEach((p) => {
+      const uf = p.dataset.uf, x = r.porUF[uf], v = m.de(x);
+      const i = GEO.faixaDe(v, quebras);
+      p.setAttribute("fill", i < 0 ? COR_SEM_VENDA : tons[i]);
+      p.classList.toggle("sem", !x.n);
+      p.classList.toggle("sel", estado.ufSelecionada === uf);
+      p.setAttribute("aria-label", x.n ? `${GEO.NOME_UF[uf]}: ${m.fmt(v)}, ${plural(x.n, "venda", "vendas")}` : `${GEO.NOME_UF[uf]}: sem vendas`);
+      p.setAttribute("aria-pressed", String(estado.ufSelecionada === uf));
+      const t = mapaSvg.querySelector(`text[data-uf="${uf}"]`);
+      if (t) { t.setAttribute("fill", i < 0 ? "#94A3B8" : textos[i]); t.style.display = x.n ? "" : "none"; }
+    });
+    const sel = estado.ufSelecionada && mapaSvg.querySelector(`path[data-uf="${estado.ufSelecionada}"]`);
+    if (sel) camada.appendChild(sel); // contorno do selecionado por cima dos vizinhos
+    const legenda = $("#mapaLegenda");
+    legenda.innerHTML = quebras.length
+      ? quebras.map((q, i) => `<span><i style="background:${tons[i]}"></i>até ${esc(m.curto(q))}</span>`).join("") + `<span><i style="background:${COR_SEM_VENDA};border:1px solid #D5DEEA"></i>sem vendas</span>`
+      : `<span><i style="background:${COR_SEM_VENDA};border:1px solid #D5DEEA"></i>Nenhuma venda com DDD no período</span>`;
+  }
+
+  function desenharRanking() {
+    const r = estado.mapa, m = METRICAS[estado.metricaMapa], alvo = $("#mRanking");
+    const uf = estado.ufSelecionada;
+    if (uf) {
+      const x = r.porUF[uf];
+      const maxP = Math.max(...x.listaProdutos.map((p) => p.valor), 1);
+      alvo.innerHTML = `<div class="detalhe-uf">
+        <button type="button" class="link voltar" id="mVoltarRanking"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Todos os estados</button>
+        <h3>${esc(GEO.NOME_UF[uf])}</h3>
+        <p class="onde">${esc(nomeRegiao(GEO.REGIAO_DA_UF[uf]))} · ${esc(pct(x.part))} do valor vendido com DDD</p>
+        <div class="mini-kpis">
+          <div><span>Valor vendido</span><b>${esc(moeda(x.valor))}</b></div>
+          <div><span>Nº de vendas</span><b>${x.n}</b></div>
+          <div><span>Ticket médio</span><b>${esc(moeda(x.ticket))}</b></div>
+          <div><span>Comissão recebida</span><b>${esc(moeda(x.comissao))}</b></div>
+        </div>
+        <h4>Produtos que mais vendem</h4>
+        <ul class="barrinhas">${x.listaProdutos.map((p) => `<li><span>${esc(p.nome)}</span><span class="trilho"><span style="width:${((p.valor / maxP) * 100).toFixed(1)}%"></span></span><b>${esc(moeda(p.valor))}</b></li>`).join("")}</ul>
+        <h4>Bancos</h4>
+        <ul class="barrinhas">${x.listaBancos.slice(0, 5).map((b) => `<li><span title="${esc(b.nome)}">${esc(b.nome.length > 9 ? b.nome.slice(0, 8) + "…" : b.nome)}</span><span class="trilho"><span style="width:${((b.valor / x.listaBancos[0].valor) * 100).toFixed(1)}%"></span></span><b>${b.n}</b></li>`).join("")}</ul>
+        <h4>DDDs</h4>
+        <div class="ddds">${x.listaDdds.map((d) => `<span>${esc(d.ddd)} · ${d.n}</span>`).join("")}</div>
+        <button type="button" class="btn btn-borda" id="mVerVendasUF"><svg class="i" aria-hidden="true"><use href="#i-receipt-text"/></svg>Ver as ${x.n} ${x.n === 1 ? "venda" : "vendas"} de ${esc(uf)}</button>
+      </div>`;
+      $("#mVoltarRanking").addEventListener("click", () => { estado.ufSelecionada = null; pintarMapa(); desenharRanking(); });
+      $("#mVerVendasUF").addEventListener("click", () => {
+        const f = filtroPainel;
+        abrirVendasCom({ mes: f.mes ? `${f.ano}-${pad(f.mes)}` : "", produto: f.produto, banco: f.banco, pago: "", uf });
+      });
+      return;
+    }
+    const lista = GEO.UFS.filter((u) => r.porUF[u].n).sort((a, b) => m.de(r.porUF[b]) - m.de(r.porUF[a]) || r.porUF[b].valor - r.porUF[a].valor || a.localeCompare(b));
+    const maximo = lista.length ? m.de(r.porUF[lista[0]]) || 1 : 1;
+    const mostrar = estado.rankingCompleto ? lista : lista.slice(0, 8);
+    alvo.innerHTML = `<div class="painel-topo"><div><h2>Estados que mais vendem</h2><p>${esc(m.nome)}. A % é sobre as vendas com DDD. Clique num estado para ver o detalhe.</p></div></div>` +
+      (lista.length
+        ? `<div class="ranking">${mostrar.map((u, i) => {
+            const x = r.porUF[u];
+            return `<button type="button" class="linha-uf" data-ranking-uf="${u}">
+              <span class="pos">${i + 1}º</span><span class="nome-uf">${esc(GEO.NOME_UF[u])}</span><span class="valor-uf">${esc(m.fmt(m.de(x)))}</span>
+              <span class="barra" aria-hidden="true"><span style="width:${((m.de(x) / maximo) * 100).toFixed(1)}%"></span></span>
+              <span class="sub-uf">${esc(plural(x.n, "venda", "vendas"))} · ${esc(pct(x.part))} · mais vende ${esc(x.produtoLider)}</span>
+            </button>`;
+          }).join("")}</div>` +
+          (lista.length > 8 ? `<button type="button" class="link ranking-mais" id="mRankingMais">${estado.rankingCompleto ? "Mostrar só os 8 primeiros" : `Ver os ${lista.length} estados`}</button>` : "")
+        : `<div class="vazio"><b>Nenhuma venda com DDD no período</b>Escolha outro mês ou "Todos os meses".</div>`);
+    $$("[data-ranking-uf]", alvo).forEach((b) => b.addEventListener("click", () => escolherUF(b.dataset.rankingUf)));
+    const mais = $("#mRankingMais");
+    if (mais) mais.addEventListener("click", () => { estado.rankingCompleto = !estado.rankingCompleto; desenharRanking(); });
+  }
+
+  function desenharRegioes() {
+    const r = estado.mapa;
+    const maximo = Math.max(...r.regioesOrdem.map((id) => r.porRegiao[id].valor), 1);
+    $("#mRegioes").innerHTML = r.regioesOrdem.map((id) => {
+      const x = r.porRegiao[id];
+      return `<button type="button" class="regiao" data-regiao="${id}" aria-label="${esc(nomeRegiao(id))}: ${esc(moeda(x.valor))}">
+        <h3>${esc(nomeRegiao(id))}</h3>
+        <strong>${esc(moeda(x.valor))}</strong>
+        <span class="barra" aria-hidden="true"><span style="width:${((x.valor / maximo) * 100).toFixed(1)}%"></span></span>
+        <small>${x.n ? `${esc(plural(x.n, "venda", "vendas"))} · ${esc(pct(x.part))}` : "Sem vendas"}</small>
+        <small>${x.n ? `Mais vende: <b>${esc(x.produtoLider)}</b>` : "&nbsp;"}</small>
+      </button>`;
+    }).join("");
+    $$("[data-regiao]").forEach((b) => b.addEventListener("click", () => {
+      const ufs = GEO.REGIOES.find((g) => g.id === b.dataset.regiao).ufs.filter((u) => r.porUF[u].n)
+        .sort((a, c) => r.porUF[c].valor - r.porUF[a].valor);
+      if (ufs.length) { estado.ufSelecionada = null; escolherUF(ufs[0]); $("#mapaArea").scrollIntoView({ behavior: "smooth", block: "center" }); }
+    }));
+  }
+
+  function desenharMatriz() {
+    const r = estado.mapa, t = $("#mMatriz");
+    const regioes = r.regioesOrdem.filter((id) => r.porRegiao[id].n);
+    if (!r.matriz.length || !regioes.length) {
+      t.querySelector("thead").innerHTML = "";
+      t.querySelector("tbody").innerHTML = `<tr><td><div class="vazio"><b>Nada para mostrar</b>Sem vendas com DDD no período.</div></td></tr>`;
+      return;
+    }
+    const cel = (x, totalCol) => {
+      if (!x.n) return `<span class="celula" style="color:#94A3B8">—</span>`;
+      const parte = totalCol ? x.valor / totalCol : 0;
+      const i = parte >= 0.5 ? 4 : parte >= 0.3 ? 3 : parte >= 0.15 ? 2 : parte >= 0.05 ? 1 : 0;
+      return `<span class="celula" style="background:${CORES_MAPA[i]};color:${TEXTO_NA_COR[i]}"><b>${esc("R$ " + curto(x.valor))}</b><small>${x.n} · ${esc(pct(parte, 0))}</small></span>`;
+    };
+    t.querySelector("thead").innerHTML = `<tr><th>Produto</th>${regioes.map((id) => `<th>${esc(nomeRegiao(id))}</th>`).join("")}<th>Brasil (com DDD)</th></tr>`;
+    const totalComDDD = r.total.valor - r.semDDD.valor;
+    t.querySelector("tbody").innerHTML = r.matriz.map((linha) => {
+      const brasil = regioes.reduce((s, id) => ({ n: s.n + linha.regioes[id].n, valor: s.valor + linha.regioes[id].valor }), { n: 0, valor: 0 });
+      if (!brasil.n) return "";
+      return `<tr><td><b>${esc(linha.produto)}</b></td>${regioes.map((id) => `<td>${cel(linha.regioes[id], r.porRegiao[id].valor)}</td>`).join("")}<td>${cel(brasil, totalComDDD)}</td></tr>`;
+    }).join("");
+  }
+
+  function desenharTabelaMapa() {
+    const r = estado.mapa;
+    const lista = GEO.UFS.filter((u) => r.porUF[u].n).sort((a, b) => r.porUF[b].valor - r.porUF[a].valor);
+    $("#mapaTabela").innerHTML = lista.length ? `<table class="tabela-grafico" style="margin:0 18px 12px;width:calc(100% - 36px)"><thead><tr><th>Estado</th><th>Região</th><th>Vendas</th><th>Valor vendido</th><th>Comissão</th><th>% do valor com DDD</th></tr></thead><tbody>${
+      lista.map((u) => { const x = r.porUF[u]; return `<tr><td>${esc(GEO.NOME_UF[u])}</td><td>${esc(nomeRegiao(GEO.REGIAO_DA_UF[u]))}</td><td>${x.n}</td><td>${esc(moeda(x.valor))}</td><td>${esc(moeda(x.comissao))}</td><td>${esc(pct(x.part))}</td></tr>`; }).join("")
+    }</tbody></table>` : `<p class="mapa-nota">Nenhuma venda com DDD no período.</p>`;
+  }
+
+  $$("[data-metrica]").forEach((b) => b.addEventListener("click", () => {
+    estado.metricaMapa = b.dataset.metrica;
+    renderizarMapa();
+  }));
+  $("#mapaVerTabela").addEventListener("click", () => {
+    const t = $("#mapaTabela");
+    t.hidden = !t.hidden;
+    $("#mapaVerTabela").textContent = t.hidden ? "Ver como tabela" : "Esconder tabela";
+    if (!t.hidden) desenharTabelaMapa();
+  });
+
+    // ======================================================================================
+  // Disparos: campanhas de WhatsApp, e-mail e SMS
+  //   O CRM monta a lista e a mensagem de cada pessoa. O envio sai um por um pelo WhatsApp,
+  //   pelo Gmail ou pelo SMS do celular (ou por lista para a operadora). Tudo fica registrado.
+  // ======================================================================================
+  const CANAIS = {
+    whatsapp: { nome: "WhatsApp", icone: "i-whatsapp", acao: "Abrir no WhatsApp" },
+    email: { nome: "E-mail", icone: "i-mail", acao: "Abrir no Gmail" },
+    sms: { nome: "SMS", icone: "i-smartphone", acao: "Abrir no SMS" }
+  };
+  const chipCanal = (c) => `<span class="canal ${c}"><svg class="i" aria-hidden="true"><use href="#${CANAIS[c].icone}"/></svg>${esc(CANAIS[c].nome)}</span>`;
+  const STATUS_ENVIO = { pendente: "Falta enviar", enviado: "Enviado", pulado: "Pulado" };
+  const emailValido = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || "").trim());
+  const telefoneNacional = (t) => { const d = GEO.ddd(t) ? digitos(t) : ""; return d.length >= 12 && d.startsWith("55") ? d.slice(2) : d.length === 12 && d.startsWith("0") ? d.slice(1) : d; };
+  const temContato = (canal, lead) => (canal === "email" ? emailValido(lead.email) : !!GEO.ddd(lead.telefone));
+  const contatoDe = (canal, lead) => (canal === "email" ? String(lead.email).trim().toLowerCase() : telefoneNacional(lead.telefone));
+
+  async function carregarDisparos() {
+    try {
+      const [campanhas, modelos] = await Promise.all([
+        lerTudo("campanhas", "select=*&order=criado_em.desc"),
+        rest("modelos_mensagem?select=*&order=nome.asc")
+      ]);
+      return { campanhas, modelos: modelos || [] };
+    } catch (erro) {
+      if (erro.tipo === "sessao") throw erro;
+      return null; // banco ainda sem a parte de disparos (v8): o resto do CRM segue funcionando
+    }
+  }
+  async function recarregarDisparos() {
+    const d = await carregarDisparos();
+    if (d) { estado.campanhas = d.campanhas; estado.modelos = d.modelos; estado.disparosProntos = true; }
+    atualizarContadores();
+    if (estado.tela === "disparos") renderizarDisparos();
+  }
+
+  // ---------- Tela ----------
+  function renderizarDisparos() {
+    const pronto = estado.disparosProntos !== false;
+    $("#btnNovaCampanha").disabled = !pronto;
+    $("#btnNovoModelo").disabled = !pronto;
+    const vista = estado.vistaDisparos;
+    $$("[data-dvista]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dvista === vista)));
+    $("#dCampanhas").hidden = vista !== "campanhas";
+    $("#dModelos").hidden = vista !== "modelos";
+    const abertas = estado.campanhas.filter((c) => c.status === "aberta");
+    $("#dResumo").textContent = pronto ? `${plural(estado.campanhas.length, "campanha", "campanhas")} · ${plural(abertas.length, "em andamento", "em andamento")}` : "";
+    const corpo = $("#tabelaCampanhas tbody");
+    if (!pronto) {
+      corpo.innerHTML = `<tr><td colspan="5"><div class="vazio"><b>Falta atualizar o banco de dados</b>Rode o arquivo atualizar-v8.sql no Supabase (SQL Editor) para ligar os disparos.</div></td></tr>`;
+      $("#listaModelos").innerHTML = "";
+      return;
+    }
+    corpo.innerHTML = estado.campanhas.length ? estado.campanhas.map((c) => {
+      const feitos = c.enviados + c.pulados;
+      const parte = c.total ? feitos / c.total : 0;
+      return `<tr data-campanha="${esc(c.id)}" tabindex="0">
+        <td><b>${esc(c.nome)}</b><small>${esc(c.criado_por || "")}${c.pulados ? ` · ${esc(plural(c.pulados, "pulado", "pulados"))}` : ""}</small></td>
+        <td>${chipCanal(c.canal)}</td>
+        <td><div class="progresso"><span class="trilho" aria-hidden="true"><span style="width:${(parte * 100).toFixed(1)}%"></span></span><small>${c.enviados} de ${c.total} enviadas</small></div></td>
+        <td class="num">${esc(dataBr(c.criado_em))}</td>
+        <td><span class="status ${c.status}">${c.status === "concluida" ? "Concluída" : "Em andamento"}</span></td>
+      </tr>`;
+    }).join("") : `<tr><td colspan="5"><div class="vazio"><b>Nenhuma campanha ainda</b>Clique em Nova campanha para mandar uma mensagem para vários clientes ou leads de uma vez.</div></td></tr>`;
+    $("#listaModelos").innerHTML = estado.modelos.length ? estado.modelos.map((m) => `<article class="modelo">
+        <div class="modelo-topo"><h3>${esc(m.nome)}</h3>${chipCanal(m.canal)}</div>
+        ${m.assunto ? `<p><b>${esc(m.assunto)}</b></p>` : ""}
+        <p>${esc(m.texto)}</p>
+        <div class="acoes-modelo">
+          <button type="button" class="btn btn-primario btn-pequeno" data-usar-modelo="${esc(m.id)}"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Usar numa campanha</button>
+          <button type="button" class="btn btn-borda btn-pequeno" data-editar-modelo="${esc(m.id)}"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>Editar</button>
+        </div>
+      </article>`).join("") : `<div class="vazio" style="grid-column:1/-1"><b>Nenhum modelo ainda</b>Modelos guardam mensagens prontas para usar nas campanhas.</div>`;
+  }
+  $$("[data-dvista]").forEach((b) => b.addEventListener("click", () => { estado.vistaDisparos = b.dataset.dvista; renderizarDisparos(); }));
+  $("#tabelaCampanhas").addEventListener("click", (e) => { const tr = e.target.closest("[data-campanha]"); if (tr) abrirFila(Number(tr.dataset.campanha)); });
+  $("#tabelaCampanhas").addEventListener("keydown", (e) => { const tr = e.target.closest("[data-campanha]"); if (tr && e.key === "Enter") abrirFila(Number(tr.dataset.campanha)); });
+  $("#listaModelos").addEventListener("click", (e) => {
+    const usar = e.target.closest("[data-usar-modelo]"), editar = e.target.closest("[data-editar-modelo]");
+    if (usar) { const m = estado.modelos.find((x) => String(x.id) === usar.dataset.usarModelo); if (m) abrirNovaCampanha(m); }
+    if (editar) { const m = estado.modelos.find((x) => String(x.id) === editar.dataset.editarModelo); if (m) abrirModelo(m); }
+  });
+
+  // ---------- Público e mensagem ----------
+  function indiceVendas() {
+    const porLead = new Map();
+    estado.vendas.forEach((v) => {
+      if (!v.lead_id) return;
+      const x = porLead.get(v.lead_id) || { n: 0, ultima: "", ultimaVenda: null };
+      x.n += 1;
+      if (v.data > x.ultima) { x.ultima = v.data; x.ultimaVenda = v; }
+      porLead.set(v.lead_id, x);
+    });
+    return porLead;
+  }
+  function mesesAtras(n) {
+    const [a, m, d] = hoje().split("-").map(Number);
+    const t = a * 12 + (m - 1) - n;
+    const ano = Math.floor(t / 12), mes = (t % 12) + 1;
+    const fim = new Date(Date.UTC(ano, mes, 0)).getUTCDate();
+    return `${ano}-${pad(mes)}-${pad(Math.min(d, fim))}`;
+  }
+  const ehCliente = (lead, porLead) => porLead.has(lead.id) || etapaDe(lead) === "Convertido";
+
+  function montarPublico(f, canal, porLead) {
+    const corte = f.ultima ? mesesAtras(f.ultima) : null;
+    const base = estado.leads.filter((l) => {
+      const cliente = ehCliente(l, porLead);
+      if (f.base === "clientes" && !cliente) return false;
+      if (f.base === "leads" && cliente) return false;
+      if (f.etapa && etapaDe(l) !== f.etapa) return false;
+      if (f.produto && produtoDe(l) !== f.produto) return false;
+      if (f.lugar) {
+        const uf = GEO.ufDoTelefone(l.telefone);
+        if (f.lugar.startsWith("R:") ? GEO.REGIAO_DA_UF[uf] !== f.lugar.slice(2) : uf !== f.lugar) return false;
+      }
+      if (f.origem && origemDe(l) !== f.origem) return false;
+      if (f.resp && (f.resp === "__sem" ? !!l.responsavel : l.responsavel !== f.resp)) return false;
+      if (corte && f.base !== "leads") { const u = porLead.get(l.id); if (!u || u.ultima > corte) return false; }
+      return true;
+    });
+    const recebem = [], vistos = new Set();
+    let naoContatar = 0, semContato = 0, repetidos = 0;
+    base.forEach((l) => {
+      if (l.nao_contatar) { naoContatar++; return; }
+      if (!temContato(canal, l)) { semContato++; return; }
+      const chave = contatoDe(canal, l);
+      if (vistos.has(chave)) { repetidos++; return; }
+      vistos.add(chave);
+      recebem.push(l);
+    });
+    return { recebem, naoContatar, semContato, repetidos, base: base.length };
+  }
+
+  function personalizar(texto, lead, porLead) {
+    const venda = (porLead.get(lead.id) || {}).ultimaVenda;
+    let produto = produtoDe(lead);
+    if (/a definir|não informado|^outro/i.test(produto) || produto.length <= 3) produto = "crédito";
+    const valor = valorLead(lead) || (venda ? moeda(venda.valor) : "");
+    const dados = { primeiro_nome: primeiroNome(lead.nome) || "cliente", nome: nomeBonito(lead.nome) || "cliente", produto, valor };
+    return String(texto || "").replace(/\{(primeiro_nome|nome|produto|valor)\}/g, (_, k) => dados[k] || "");
+  }
+
+  // SMS: 160 caracteres por mensagem no alfabeto GSM; com acentos fora dele, 70.
+  const GSM = "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà";
+  const GSM_EXT = "^{}\\[~]|€";
+  function contarSms(t) {
+    let n = 0;
+    for (const ch of t) {
+      if (GSM.includes(ch)) n += 1;
+      else if (GSM_EXT.includes(ch)) n += 2;
+      else { const u = [...t].length; return { caracteres: u, partes: u <= 70 ? 1 : Math.ceil(u / 67), acentos: true }; }
+    }
+    return { caracteres: n, partes: n <= 160 ? 1 : Math.ceil(n / 153), acentos: false };
+  }
+
+  // ---------- Nova campanha (3 passos) ----------
+  const janelaCampanha = $("#janelaCampanha");
+  const camp = { etapa: 1, canal: "whatsapp", base: "clientes", publico: null, porLead: null };
+
+  function preencherFiltrosCampanha() {
+    const porLead = camp.porLead;
+    const comBase = estado.leads.filter((l) => {
+      const c = ehCliente(l, porLead);
+      return camp.base === "todos" || (camp.base === "clientes" ? c : !c);
+    });
+    const contar = (fn) => { const m = new Map(); comBase.forEach((l) => { const k = fn(l); if (k) m.set(k, (m.get(k) || 0) + 1); }); return [...m.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), "pt-BR")); };
+    const manter = (sel, html) => { const v = sel.value; sel.innerHTML = html; if ([...sel.options].some((o) => o.value === v)) sel.value = v; };
+    manter($("#cEtapa"), `<option value="">Todas as etapas</option>` + ETAPAS.map((e) => `<option value="${esc(e.id)}">${esc(e.nome)}</option>`).join(""));
+    manter($("#cProduto"), `<option value="">Todos os produtos</option>` + contar((l) => produtoDe(l)).map(([p, n]) => `<option value="${esc(p)}">${esc(p)} (${n})</option>`).join(""));
+    const ufs = contar((l) => GEO.ufDoTelefone(l.telefone));
+    const regioes = GEO.REGIOES.map((r) => [r, comBase.filter((l) => GEO.REGIAO_DA_UF[GEO.ufDoTelefone(l.telefone)] === r.id).length]).filter(([, n]) => n);
+    manter($("#cLugar"), `<option value="">Brasil todo</option>` +
+      (regioes.length ? `<optgroup label="Regiões">${regioes.map(([r, n]) => `<option value="R:${r.id}">${esc(r.nome)} (${n})</option>`).join("")}</optgroup>` : "") +
+      (ufs.length ? `<optgroup label="Estados">${ufs.map(([uf, n]) => `<option value="${uf}">${esc(GEO.NOME_UF[uf])} (${n})</option>`).join("")}</optgroup>` : ""));
+    manter($("#cOrigem"), `<option value="">Todas as origens</option>` + contar((l) => origemDe(l)).map(([o, n]) => `<option value="${esc(o)}">${esc(o)} (${n})</option>`).join(""));
+    manter($("#cResp"), `<option value="">Todos os responsáveis</option>` + estado.equipe.map((n) => `<option>${esc(n)}</option>`).join("") + `<option value="__sem">Sem responsável</option>`);
+    $("#cUltimaRotulo").hidden = camp.base === "leads";
+  }
+  function filtrosCampanha() {
+    return { base: camp.base, etapa: $("#cEtapa").value, produto: $("#cProduto").value, lugar: $("#cLugar").value,
+             origem: $("#cOrigem").value, resp: $("#cResp").value, ultima: camp.base === "leads" ? 0 : Number($("#cUltima").value) };
+  }
+  function atualizarPublico() {
+    camp.publico = montarPublico(filtrosCampanha(), camp.canal, camp.porLead);
+    const p = camp.publico;
+    const fora = [p.naoContatar ? plural(p.naoContatar, "marcado como Não contatar", "marcados como Não contatar") : "",
+      p.semContato ? `${p.semContato} sem ${camp.canal === "email" ? "e-mail" : "telefone com DDD"}` : "",
+      p.repetidos ? plural(p.repetidos, "contato repetido", "contatos repetidos") : ""].filter(Boolean);
+    const nomes = p.recebem.slice(0, 4).map((l) => primeiroNome(l.nome) || "Sem nome");
+    $("#cContagem").innerHTML = `<strong>${p.recebem.length.toLocaleString("pt-BR")}</strong><span>${p.recebem.length === 1 ? "pessoa vai receber" : "pessoas vão receber"}</span>` +
+      (fora.length ? `<span>· ficaram de fora: ${esc(fora.join(", "))}</span>` : "") +
+      (nomes.length ? `<span class="quem">${esc(nomes.join(", "))}${p.recebem.length > nomes.length ? ` e mais ${p.recebem.length - nomes.length}` : ""}</span>` : `<span class="quem">Ninguém com esses filtros. Tente outra combinação.</span>`);
+  }
+  function preencherModelosCampanha(escolhido) {
+    const lista = estado.modelos.filter((m) => m.canal === camp.canal);
+    $("#cModelo").innerHTML = `<option value="">Escrever do zero</option>` + lista.map((m) => `<option value="${esc(m.id)}">${esc(m.nome)}</option>`).join("");
+    if (escolhido && lista.some((m) => m.id === escolhido.id)) $("#cModelo").value = String(escolhido.id);
+  }
+  function usarModeloNaCampanha(id) {
+    const m = estado.modelos.find((x) => String(x.id) === String(id));
+    if (!m) return;
+    $("#cTexto").value = m.texto;
+    $("#cAssunto").value = m.assunto || "";
+    atualizarPrevia();
+  }
+  function atualizarPrevia() {
+    const texto = $("#cTexto").value;
+    const exemplo = camp.publico && camp.publico.recebem[0];
+    const corpo = exemplo ? personalizar(texto, exemplo, camp.porLead) : texto;
+    const caixa = $("#cPrevia");
+    caixa.className = "previa " + camp.canal;
+    caixa.textContent = "";
+    if (camp.canal === "email") {
+      const a = document.createElement("span");
+      a.className = "assunto";
+      a.textContent = (exemplo ? personalizar($("#cAssunto").value, exemplo, camp.porLead) : $("#cAssunto").value) || "(sem assunto)";
+      caixa.appendChild(a);
+    }
+    caixa.appendChild(document.createTextNode(corpo || "A mensagem aparece aqui."));
+    $("#cPreviaRotulo").textContent = exemplo ? `Como chega para ${nomeBonito(exemplo.nome) || "a primeira pessoa"}` : "Como chega";
+    const contador = $("#cContadorSms");
+    contador.hidden = camp.canal !== "sms";
+    if (camp.canal === "sms") {
+      const c = contarSms(corpo);
+      contador.textContent = `${c.caracteres} caracteres · ${plural(c.partes, "SMS por pessoa", "SMS por pessoa")}${c.acentos ? " · acentos e ç fazem cada SMS ter só 70 caracteres" : ""}`;
+      contador.classList.toggle("aviso", c.partes > 1 || c.acentos);
+    }
+  }
+  function irParaEtapa(n) {
+    camp.etapa = n;
+    [1, 2, 3].forEach((i) => { $("#campEtapa" + i).hidden = i !== n; $("#passo" + i).classList.toggle("feito", i <= n); });
+    $("#cVoltar").hidden = n === 1;
+    $("#cAvancar").innerHTML = n === 3 ? `<svg class="i" aria-hidden="true"><use href="#i-send"/></svg>Criar campanha` : "Continuar";
+    $("#campSub").textContent = ["Escolha o canal e quem vai receber.", "Escreva a mensagem. Cada pessoa recebe com os dados dela.", "Confira e crie a campanha."][n - 1];
+    $("#cErro").textContent = "";
+    $("#cAssuntoRotulo").hidden = camp.canal !== "email";
+    if (n === 2) { preencherModelosCampanha(); atualizarPrevia(); $("#cTexto").focus(); }
+    if (n === 3) {
+      const p = camp.publico;
+      if (!$("#cNome").value.trim()) {
+        const quem = { clientes: "Clientes", leads: "Leads", todos: "Todos" }[camp.base];
+        const lugar = $("#cLugar").value ? " · " + $("#cLugar").selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, "") : "";
+        $("#cNome").value = `${CANAIS[camp.canal].nome} · ${quem}${lugar} · ${dataBr(new Date())}`.slice(0, 80);
+      }
+      const exemplo = p.recebem[0];
+      $("#cResumo").innerHTML = [
+        ["Canal", CANAIS[camp.canal].nome],
+        ["Quem recebe", plural(p.recebem.length, "pessoa", "pessoas")],
+        ["Ficaram de fora", String(p.naoContatar + p.semContato + p.repetidos)],
+        camp.canal === "email" ? ["Assunto", personalizar($("#cAssunto").value, exemplo, camp.porLead)] : null,
+        ["Primeira mensagem", personalizar($("#cTexto").value, exemplo, camp.porLead).slice(0, 90) + ($("#cTexto").value.length > 90 ? "…" : "")]
+      ].filter(Boolean).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+      $("#cAvisoFinal").textContent = camp.canal === "whatsapp"
+        ? "Depois de criar, a lista abre: cada clique em Enviar abre o WhatsApp com a mensagem pronta para aquela pessoa. É só apertar enviar lá."
+        : camp.canal === "email" ? "Depois de criar, cada clique em Enviar abre o Gmail com o e-mail pronto. Você também pode baixar a lista."
+        : "Depois de criar, envie pelo celular (um clique por pessoa) ou baixe a lista para subir no painel da operadora de SMS.";
+      $("#cNome").focus();
+    }
+  }
+  function abrirNovaCampanha(modelo) {
+    camp.porLead = indiceVendas();
+    camp.canal = modelo ? modelo.canal : "whatsapp";
+    camp.base = "clientes";
+    $("#formCampanha").reset();
+    $$("[data-canal]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.canal === camp.canal)));
+    $$("[data-base]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.base === camp.base)));
+    $("#cNomeModeloRotulo").hidden = true;
+    preencherFiltrosCampanha();
+    atualizarPublico();
+    irParaEtapa(1);
+    if (modelo) { preencherModelosCampanha(modelo); usarModeloNaCampanha(modelo.id); }
+    janelaCampanha.showModal();
+  }
+  $("#btnNovaCampanha").addEventListener("click", () => abrirNovaCampanha());
+  $$("[data-canal]").forEach((b) => b.addEventListener("click", () => {
+    camp.canal = b.dataset.canal;
+    $$("[data-canal]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    atualizarPublico();
+  }));
+  $$("[data-base]").forEach((b) => b.addEventListener("click", () => {
+    camp.base = b.dataset.base;
+    $$("[data-base]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    preencherFiltrosCampanha();
+    atualizarPublico();
+  }));
+  ["#cEtapa", "#cProduto", "#cLugar", "#cOrigem", "#cResp", "#cUltima"].forEach((s) => $(s).addEventListener("change", atualizarPublico));
+  $("#cModelo").addEventListener("change", () => { if ($("#cModelo").value) usarModeloNaCampanha($("#cModelo").value); });
+  $("#cTexto").addEventListener("input", atualizarPrevia);
+  $("#cAssunto").addEventListener("input", atualizarPrevia);
+  $("#cSalvarModelo").addEventListener("change", () => { $("#cNomeModeloRotulo").hidden = !$("#cSalvarModelo").checked; if ($("#cSalvarModelo").checked) $("#cNomeModelo").focus(); });
+  $("#cVariaveis").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-var]");
+    if (!b) return;
+    const t = $("#cTexto"), ini = t.selectionStart ?? t.value.length, fim = t.selectionEnd ?? t.value.length;
+    t.value = t.value.slice(0, ini) + b.dataset.var + t.value.slice(fim);
+    t.focus();
+    t.selectionStart = t.selectionEnd = ini + b.dataset.var.length;
+    atualizarPrevia();
+  });
+  $("#cVoltar").addEventListener("click", () => irParaEtapa(camp.etapa - 1));
+  $("#cAvancar").addEventListener("click", async () => {
+    const erro = $("#cErro");
+    if (camp.etapa === 1) {
+      if (!camp.publico.recebem.length) { erro.textContent = "Ninguém vai receber com esses filtros. Mude o público ou o canal."; return; }
+      irParaEtapa(2); return;
+    }
+    if (camp.etapa === 2) {
+      if (!$("#cTexto").value.trim()) { erro.textContent = "Escreva a mensagem."; $("#cTexto").focus(); return; }
+      if (camp.canal === "email" && !$("#cAssunto").value.trim()) { erro.textContent = "Escreva o assunto do e-mail."; $("#cAssunto").focus(); return; }
+      if ($("#cSalvarModelo").checked && $("#cNomeModelo").value.trim().length < 2) { erro.textContent = "Dê um nome ao modelo."; $("#cNomeModelo").focus(); return; }
+      irParaEtapa(3); return;
+    }
+    const nome = $("#cNome").value.trim();
+    if (nome.length < 2) { erro.textContent = "Dê um nome à campanha."; $("#cNome").focus(); return; }
+    const botao = $("#cAvancar");
+    botao.classList.add("carregando");
+    try {
+      const id = await criarCampanha(nome);
+      janelaCampanha.close();
+      avisar(`Campanha criada com ${plural(camp.publico.recebem.length, "pessoa", "pessoas")}.`);
+      abrirFila(id);
+    } catch (falha) {
+      if (falha.tipo === "sessao") { tratarErro(falha); return; }
+      erro.textContent = falha.message;
+    } finally {
+      botao.classList.remove("carregando");
+    }
+  });
+  async function criarCampanha(nome) {
+    const texto = $("#cTexto").value.trim(), assunto = camp.canal === "email" ? $("#cAssunto").value.trim() : null;
+    const publico = filtrosCampanha();
+    const [c] = await rest("campanhas", { metodo: "POST", corpo: { nome, canal: camp.canal, assunto, texto, publico }, prefer: "return=representation" });
+    try {
+      const lista = camp.publico.recebem;
+      for (let i = 0; i < lista.length; i += 200) {
+        const lote = lista.slice(i, i + 200).map((l) => ({
+          campanha_id: c.id, lead_id: l.id, nome: nomeBonito(l.nome) || null,
+          telefone: camp.canal === "email" ? null : telefoneNacional(l.telefone),
+          email: camp.canal === "email" ? String(l.email).trim().toLowerCase() : null,
+          assunto: assunto ? personalizar(assunto, l, camp.porLead) : null,
+          mensagem: personalizar(texto, l, camp.porLead)
+        }));
+        await rest("campanha_envios", { metodo: "POST", corpo: lote, prefer: "return=minimal" });
+      }
+    } catch (falha) {
+      try { await rest(`campanhas?id=eq.${c.id}`, { metodo: "DELETE" }); } catch (_) { /* fica para apagar depois */ }
+      throw falha;
+    }
+    if ($("#cSalvarModelo").checked) {
+      try { await rest("modelos_mensagem", { metodo: "POST", corpo: { nome: $("#cNomeModelo").value.trim(), canal: camp.canal, assunto, texto }, prefer: "return=minimal" }); }
+      catch (_) { avisar("A campanha foi criada, mas o modelo não foi guardado.", true); }
+    }
+    await recarregarDisparos();
+    return c.id;
+  }
+
+  // ---------- Fila de envio ----------
+  const janelaFila = $("#janelaFila");
+  let fila = null;
+  async function abrirFila(id) {
+    const c = estado.campanhas.find((x) => x.id === id);
+    if (!c) return;
+    try {
+      const envios = await lerTudo("campanha_envios", `select=*&campanha_id=eq.${encodeURIComponent(id)}&order=id.asc`);
+      fila = { c, envios };
+      desenharFila();
+      if (!janelaFila.open) janelaFila.showModal();
+    } catch (falha) { tratarErro(falha); }
+  }
+  function linkDoEnvio(c, e) {
+    if (c.canal === "whatsapp") return `https://wa.me/55${e.telefone}?text=${encodeURIComponent(e.mensagem)}`;
+    if (c.canal === "email") return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(e.email)}&su=${encodeURIComponent(e.assunto || c.assunto || "")}&body=${encodeURIComponent(e.mensagem)}`;
+    return `sms:+55${e.telefone}?&body=${encodeURIComponent(e.mensagem)}`;
+  }
+  function desenharFila() {
+    const { c, envios } = fila;
+    const enviados = envios.filter((e) => e.status === "enviado").length, pulados = envios.filter((e) => e.status === "pulado").length;
+    const proximo = envios.find((e) => e.status === "pendente");
+    $("#envioTitulo").textContent = c.nome;
+    $("#envioSub").innerHTML = `${chipCanal(c.canal)} · criada por ${esc(c.criado_por || "—")} em ${esc(dataBr(c.criado_em))}`;
+    const parte = envios.length ? (enviados + pulados) / envios.length : 0;
+    $("#filaProgresso").innerHTML = `<span class="trilho" aria-hidden="true"><span style="width:${(parte * 100).toFixed(1)}%"></span></span><small>${enviados} de ${envios.length} enviadas${pulados ? ` · ${pulados} puladas` : ""}</small>`;
+    $("#filaProximo").hidden = !proximo;
+    $("#filaProximo").innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-send"/></svg>${proximo ? `Enviar para ${esc(proximo.nome ? primeiroNome(proximo.nome) : "o próximo")}` : "Enviar o próximo"}`;
+    $("#filaTodos").hidden = c.canal === "whatsapp" || !proximo;
+    $("#filaLista").innerHTML = envios.map((e) => {
+      const contato = c.canal === "email" ? e.email : telefoneBr(e.telefone);
+      return `<li data-envio="${esc(e.id)}" class="${proximo && proximo.id === e.id ? "proximo" : ""}">
+        <div class="quem-envio"><b>${esc(e.nome || "Sem nome")}</b><small>${esc(contato || "")} · ${esc(e.mensagem.replace(/\s+/g, " ").slice(0, 80))}</small></div>
+        <div class="acoes-envio">
+          <span class="status ${e.status}">${STATUS_ENVIO[e.status]}${e.enviado_por && e.status !== "pendente" ? ` · ${esc(e.enviado_por)}` : ""}</span>
+          ${e.status === "pendente"
+            ? `<button type="button" class="btn ${c.canal === "whatsapp" ? "btn-wa" : "btn-primario"} btn-pequeno" data-enviar="${esc(e.id)}"><svg class="i" aria-hidden="true"><use href="#${CANAIS[c.canal].icone}"/></svg>Enviar</button>
+               <button type="button" class="btn btn-borda btn-pequeno" data-pular="${esc(e.id)}" title="Não enviar para esta pessoa"><svg class="i" aria-hidden="true"><use href="#i-skip-forward"/></svg>Pular</button>`
+            : `<button type="button" class="btn btn-borda btn-pequeno" data-desfazer="${esc(e.id)}" title="Voltar para a lista de envio"><svg class="i" aria-hidden="true"><use href="#i-undo-2"/></svg>Desfazer</button>`}
+        </div>
+      </li>`;
+    }).join("");
+  }
+  async function mudarEnvio(ids, status) {
+    const alvo = ids.length === 1 ? `id=eq.${ids[0]}` : `id=in.(${ids.join(",")})`;
+    const novos = await rest(`campanha_envios?${alvo}`, { metodo: "PATCH", corpo: { status }, prefer: "return=representation" });
+    (novos || []).forEach((n) => { const e = fila.envios.find((x) => x.id === n.id); if (e) Object.assign(e, n); });
+    const { c, envios } = fila;
+    c.enviados = envios.filter((e) => e.status === "enviado").length;
+    c.pulados = envios.filter((e) => e.status === "pulado").length;
+    c.status = envios.every((e) => e.status !== "pendente") ? "concluida" : "aberta";
+    desenharFila();
+    atualizarContadores();
+    if (c.status === "concluida" && status !== "pendente") avisar("Campanha concluída: todos receberam ou foram pulados.");
+  }
+  function enviarEnvio(e) {
+    window.open(linkDoEnvio(fila.c, e), "_blank", "noopener");
+    mudarEnvio([e.id], "enviado").catch(tratarErro);
+  }
+  $("#filaLista").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-enviar],[data-pular],[data-desfazer]");
+    if (!b) return;
+    const id = Number(b.dataset.enviar || b.dataset.pular || b.dataset.desfazer);
+    const e = fila.envios.find((x) => x.id === id);
+    if (!e) return;
+    if (b.dataset.enviar) enviarEnvio(e);
+    else mudarEnvio([id], b.dataset.pular ? "pulado" : "pendente").catch(tratarErro);
+  });
+  $("#filaProximo").addEventListener("click", () => { const e = fila && fila.envios.find((x) => x.status === "pendente"); if (e) enviarEnvio(e); });
+  $("#filaTodos").addEventListener("click", () => {
+    const pendentes = fila.envios.filter((e) => e.status === "pendente").map((e) => e.id);
+    if (!pendentes.length) return;
+    if (!confirm(`Marcar ${plural(pendentes.length, "envio", "envios")} como enviados? Use depois de mandar a lista pela operadora ou por outro programa.`)) return;
+    (async () => { for (let i = 0; i < pendentes.length; i += 150) await mudarEnvio(pendentes.slice(i, i + 150), "enviado"); })().catch(tratarErro);
+  });
+  $("#filaCsv").addEventListener("click", () => {
+    const { c, envios } = fila;
+    const nomeArq = `campanha-${c.id}-${c.canal}.csv`;
+    if (c.canal === "email") baixarCsv(nomeArq, ["Nome", "E-mail", "Assunto", "Mensagem", "Situação"], envios.map((e) => [e.nome, e.email, e.assunto || c.assunto || "", e.mensagem, STATUS_ENVIO[e.status]]));
+    else baixarCsv(nomeArq, ["Nome", "Telefone", "Mensagem", "Situação"], envios.map((e) => [e.nome, "55" + e.telefone, e.mensagem, STATUS_ENVIO[e.status]]));
+  });
+  $("#filaApagar").addEventListener("click", async () => {
+    const { c } = fila;
+    if (!confirm(`Apagar a campanha "${c.nome}" e a lista de envio dela? O histórico dos leads continua.`)) return;
+    try {
+      await rest(`campanhas?id=eq.${c.id}`, { metodo: "DELETE" });
+      janelaFila.close();
+      avisar("Campanha apagada.");
+    } catch (falha) { tratarErro(falha); }
+  });
+  janelaFila.addEventListener("close", () => {
+    fila = null;
+    if (estado.tela === "disparos") renderizarDisparos();
+    recarregarDisparos().catch(() => {});
+  });
+
+  // ---------- Modelos de mensagem ----------
+  const janelaModelo = $("#janelaModelo");
+  let modeloAberto = null;
+  function abrirModelo(m) {
+    modeloAberto = m || null;
+    $("#modeloTitulo").textContent = m ? "Editar modelo" : "Novo modelo";
+    $("#mdNome").value = m ? m.nome : "";
+    $("#mdCanal").value = m ? m.canal : "whatsapp";
+    $("#mdAssunto").value = m && m.assunto ? m.assunto : "";
+    $("#mdTexto").value = m ? m.texto : "";
+    $("#mdAssuntoRotulo").hidden = $("#mdCanal").value !== "email";
+    $("#mdApagar").hidden = !m;
+    $("#mdErro").textContent = "";
+    janelaModelo.showModal();
+    $("#mdNome").focus();
+  }
+  $("#btnNovoModelo").addEventListener("click", () => abrirModelo());
+  $("#mdCanal").addEventListener("change", () => { $("#mdAssuntoRotulo").hidden = $("#mdCanal").value !== "email"; });
+  $("#formModelo").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const corpo = { nome: $("#mdNome").value.trim(), canal: $("#mdCanal").value, assunto: $("#mdCanal").value === "email" ? $("#mdAssunto").value.trim() || null : null, texto: $("#mdTexto").value.trim() };
+    const erro = $("#mdErro");
+    if (corpo.nome.length < 2) { erro.textContent = "Dê um nome ao modelo."; $("#mdNome").focus(); return; }
+    if (!corpo.texto) { erro.textContent = "Escreva a mensagem."; $("#mdTexto").focus(); return; }
+    const botao = $("#mdSalvar");
+    botao.classList.add("carregando");
+    try {
+      if (modeloAberto) await rest(`modelos_mensagem?id=eq.${modeloAberto.id}`, { metodo: "PATCH", corpo, prefer: "return=minimal" });
+      else await rest("modelos_mensagem", { metodo: "POST", corpo, prefer: "return=minimal" });
+      janelaModelo.close();
+      estado.vistaDisparos = "modelos";
+      await recarregarDisparos();
+      avisar("Modelo salvo.");
+    } catch (falha) {
+      if (falha.tipo === "sessao") { tratarErro(falha); return; }
+      erro.textContent = falha.message;
+    } finally { botao.classList.remove("carregando"); }
+  });
+  $("#mdApagar").addEventListener("click", async () => {
+    if (!modeloAberto || !confirm(`Apagar o modelo "${modeloAberto.nome}"? As campanhas já criadas não mudam.`)) return;
+    try {
+      await rest(`modelos_mensagem?id=eq.${modeloAberto.id}`, { metodo: "DELETE" });
+      janelaModelo.close();
+      await recarregarDisparos();
+      avisar("Modelo apagado.");
+    } catch (falha) { tratarErro(falha); }
+  });
 
   // ======================================================================================
   // Janelas e avisos
