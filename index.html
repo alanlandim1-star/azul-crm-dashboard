@@ -246,6 +246,12 @@
     .cartao b{display:block;font-size:14.5px;font-weight:700}
     .cartao small{display:block;font-size:13px;color:var(--texto)}
     .cartao-rodape{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;color:var(--suave)}
+    .avatar.com-foto{overflow:hidden;background:var(--linha)}
+    .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+    .foto-perfil{display:flex;align-items:center;gap:16px}
+    .foto-perfil.carregando{opacity:.6;pointer-events:none}
+    .avatar-grande{width:72px;height:72px;font-size:28px}
+    .foto-acoes{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
     .cartao-rodape .avatar{width:22px;height:22px;font-size:11px}
     .coluna .sobra{padding:4px 12px 12px;font-size:13px;color:var(--texto)}
 
@@ -641,6 +647,7 @@
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
       <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <path d="M8 21h8" /> <path d="M12 17v4" /></symbol>
@@ -1331,6 +1338,18 @@
         <button type="button" class="fechar" data-fechar aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
       <div class="janela-corpo">
+        <div class="cheio foto-perfil" id="contaFotoBloco">
+          <span class="avatar avatar-grande" id="contaFoto" aria-hidden="true">A</span>
+          <div>
+            <span class="rotulo">Foto do perfil</span>
+            <div class="foto-acoes">
+              <button type="button" class="btn btn-borda" id="contaTrocarFoto"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span>Pôr foto</span></button>
+              <button type="button" class="btn btn-borda" id="contaRemoverFoto" hidden>Remover</button>
+            </div>
+            <span class="ajuda">Aparece no menu e nos cartões dos leads de que você cuida. A equipe vê.</span>
+            <input type="file" id="contaArquivoFoto" accept="image/jpeg,image/png,image/webp" hidden />
+          </div>
+        </div>
         <div class="cheio">
           <label class="rotulo" for="contaNome">Seu nome no sistema</label>
           <div class="nome-linha">
@@ -2155,7 +2174,15 @@ const LEITOR_XLSX = (() => {
   $$("[data-voltar-login]").forEach((b) => b.addEventListener("click", () => { mostrarFormulario("#formEntrar"); $("#lEmail").focus(); }));
 
   async function carregarPerfil() {
-    const equipe = (await rest("equipe?select=user_id,nome,email,ativo&order=nome.asc")) || [];
+    let equipe;
+    try { equipe = (await rest("equipe?select=user_id,nome,email,ativo,foto&order=nome.asc")) || []; }
+    catch (falha) {
+      // banco ainda sem a coluna da foto (antes do atualizar-v9.sql): entra do mesmo jeito, sem fotos
+      if (falha.tipo === "sessao" || falha.tipo === "rede") throw falha;
+      equipe = (await rest("equipe?select=user_id,nome,email,ativo&order=nome.asc")) || [];
+    }
+    estado.fotos = Object.fromEntries(equipe.filter((p) => p.ativo && p.foto).map((p) => [p.nome, p.foto]));
+    estado.fotoPronta = equipe.length > 0 && "foto" in equipe[0];
     const eu = equipe.find((p) => p.user_id === sessao.usuario.id && p.ativo);
     if (!eu) throw new ErroApi("acesso", "Seu login funciona, mas seu usuário ainda não foi liberado no sistema. Peça para o Alan incluir seu e-mail na equipe.");
     estado.equipe = equipe.filter((p) => p.ativo).map((p) => p.nome);
@@ -2273,7 +2300,77 @@ const LEITOR_XLSX = (() => {
     $("#lEmail").focus();
   }
   $$("[data-sair]").forEach((b) => b.addEventListener("click", () => sair()));
+  // ---------- Foto do perfil ----------
+  const fotoDe = (nome) => (estado.fotos && nome && estado.fotos[nome]) || "";
+  function avatarHtml(nome) {
+    const n = nome || "", foto = fotoDe(n);
+    const classe = `avatar ${semAcento(n).startsWith("m") ? "m" : ""}${foto ? " com-foto" : ""}`;
+    return `<span class="${classe}" title="${esc(n || "Sem responsável")}">${foto ? `<img src="${esc(foto)}" alt="" />` : esc(iniciais(n || "?"))}</span>`;
+  }
+  function pintarAvatar(el, nome) {
+    const foto = fotoDe(nome);
+    el.classList.toggle("m", semAcento(nome).startsWith("m"));
+    el.classList.toggle("com-foto", !!foto);
+    el.innerHTML = foto ? `<img src="${esc(foto)}" alt="" />` : esc(iniciais(nome));
+  }
+  function mostrarFotoNaConta() {
+    const nome = usuarioNome(), tem = !!fotoDe(nome);
+    pintarAvatar($("#contaFoto"), nome);
+    $("#contaRemoverFoto").hidden = !tem;
+    $("#contaTrocarFoto").lastChild.textContent = tem ? "Trocar foto" : "Pôr foto";
+    $("#contaFotoBloco").hidden = !estado.fotoPronta;
+  }
+  function reduzirFoto(arquivo) {
+    return new Promise((ok, falhou) => {
+      const url = URL.createObjectURL(arquivo), img = new Image();
+      img.onload = () => {
+        const lado = Math.min(img.naturalWidth, img.naturalHeight), alvo = 160;
+        const tela = document.createElement("canvas"); tela.width = alvo; tela.height = alvo;
+        const ctx = tela.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, alvo, alvo);
+        ctx.drawImage(img, (img.naturalWidth - lado) / 2, (img.naturalHeight - lado) / 2, lado, lado, 0, 0, alvo, alvo);
+        URL.revokeObjectURL(url);
+        ok(tela.toDataURL("image/jpeg", 0.85));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); falhou(new Error("Não consegui abrir essa imagem. Use uma foto em JPG ou PNG.")); };
+      img.src = url;
+    });
+  }
+  async function salvarFoto(foto) {
+    const erro = $("#contaErro");
+    erro.textContent = "";
+    $("#contaFotoBloco").classList.add("carregando");
+    try {
+      await rest("rpc/mudar_minha_foto", { metodo: "POST", corpo: { nova_foto: foto } });
+      estado.fotos = { ...(estado.fotos || {}) };
+      if (foto) estado.fotos[usuarioNome()] = foto; else delete estado.fotos[usuarioNome()];
+      pintarAvatar($("#euAvatar"), usuarioNome());
+      mostrarFotoNaConta();
+      renderizar();
+      avisar(foto ? "Foto salva." : "Foto removida.");
+    } catch (falha) {
+      if (falha.tipo === "sessao") { sair(falha.message); return; }
+      erro.textContent = falha.status === 404 || falha.codigo === "PGRST202"
+        ? "O banco ainda não tem a foto do perfil. Rode o atualizar-v9.sql no Supabase."
+        : falha.message;
+    } finally {
+      $("#contaFotoBloco").classList.remove("carregando");
+    }
+  }
+  $("#contaTrocarFoto").addEventListener("click", () => $("#contaArquivoFoto").click());
+  $("#contaArquivoFoto").addEventListener("change", async (e) => {
+    const arquivo = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!arquivo) return;
+    if (!/^image\//.test(arquivo.type)) { $("#contaErro").textContent = "Escolha uma imagem (JPG ou PNG)."; return; }
+    if (arquivo.size > 15 * 1024 * 1024) { $("#contaErro").textContent = "Essa imagem é grande demais. Use uma de até 15 MB."; return; }
+    try { await salvarFoto(await reduzirFoto(arquivo)); }
+    catch (falha) { $("#contaErro").textContent = falha.message; }
+  });
+  $("#contaRemoverFoto").addEventListener("click", () => salvarFoto(null));
+
   $$("[data-minha-conta]").forEach((b) => b.addEventListener("click", () => {
+    mostrarFotoNaConta();
     $("#contaSub").textContent = (sessao && sessao.perfil && sessao.perfil.email) || "";
     $("#contaNome").value = usuarioNome();
     $("#contaErro").textContent = "";
@@ -2311,9 +2408,7 @@ const LEITOR_XLSX = (() => {
     const nome = usuarioNome();
     $("#euNome").textContent = nome;
     $("#euEmail").textContent = sessao.perfil.email || sessao.usuario.email || "";
-    const avatar = $("#euAvatar");
-    avatar.textContent = iniciais(nome);
-    avatar.classList.toggle("m", semAcento(nome).startsWith("m"));
+    pintarAvatar($("#euAvatar"), nome);
     preencherListasDaEquipe();
     mudarTela(telaDoEndereco(), false);
     carregarTudo(false);
@@ -2612,7 +2707,7 @@ const LEITOR_XLSX = (() => {
         <div class="cartoes">${mostrar.length ? mostrar.map((l) => {
           const prox = proximoDe(l);
           const atrasado = prox && prox < dia && ATIVAS.includes(e.id);
-          return `<button type="button" class="cartao" data-abrir="${esc(l.id)}"><b>${esc(l.nome || "Sem nome")}</b><small>${esc(produtoDe(l))}</small>${valorLead(l) ? `<small class="num">${esc(valorLead(l))}</small>` : ""}<span class="cartao-rodape"><span class="${atrasado ? "atrasada" : ""}">${prox ? (atrasado ? "Atrasado: " : "Contato: ") + esc(dataBr(l.data_proximo_contato)) : esc(tempoDesde(l.created_at))}</span><span class="avatar ${semAcento(l.responsavel).startsWith("m") ? "m" : ""}" title="${esc(l.responsavel || "Sem responsável")}">${esc(iniciais(l.responsavel || "?"))}</span></span></button>`;
+          return `<button type="button" class="cartao" data-abrir="${esc(l.id)}"><b>${esc(l.nome || "Sem nome")}</b><small>${esc(produtoDe(l))}</small>${valorLead(l) ? `<small class="num">${esc(valorLead(l))}</small>` : ""}<span class="cartao-rodape"><span class="${atrasado ? "atrasada" : ""}">${prox ? (atrasado ? "Atrasado: " : "Contato: ") + esc(dataBr(l.data_proximo_contato)) : esc(tempoDesde(l.created_at))}</span>${avatarHtml(l.responsavel)}</span></button>`;
         }).join("") : `<p class="sobra">Nenhum lead aqui.</p>`}</div>
         ${lista.length > mostrar.length ? `<p class="sobra">E mais ${lista.length - mostrar.length}. <button type="button" class="link link-etapa" data-etapa="${esc(e.id)}">Ver todos</button></p>` : ""}
       </section>`;
