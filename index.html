@@ -76,6 +76,9 @@
     .login-marca span{display:block;font-size:13.5px;color:var(--texto)}
     .login h2{font-size:18px;font-weight:800;margin-bottom:4px}
     .login .explica{font-size:14px;color:var(--texto);margin-bottom:16px}
+    .nome-linha{display:flex;gap:8px;align-items:stretch}
+    .nome-linha .campo{flex:1;min-width:0}
+    .nome-linha .btn{flex:none}
     .login label + label{display:block;margin-top:14px}
     .login .btn{width:100%;margin-top:18px;min-height:48px}
     .login-erro{margin-top:12px;font-size:14px;color:var(--vermelho);min-height:1.4em}
@@ -538,8 +541,9 @@
       </form>
 
       <div id="semConfiguracao" hidden>
-        <h2>Falta ligar o sistema ao Supabase</h2>
-        <p class="explica">Abra este arquivo num editor de texto e preencha as duas linhas de CONFIGURAÇÃO no começo do código: o endereço do projeto (Project URL) e a chave pública (anon ou publishable). As duas ficam no Supabase, em Project Settings, API.</p>
+        <h2>O CRM ainda não se ligou ao banco</h2>
+        <p class="explica" id="semConfigMotivo">O CRM pega no n8n o endereço do Supabase e não conseguiu.</p>
+        <button class="btn btn-primario" type="button" id="btnTentarConfig">Tentar de novo</button>
       </div>
     </div>
   </div>
@@ -559,7 +563,7 @@
       </nav>
       <div class="eu">
         <div class="eu-topo"><span class="avatar" id="euAvatar">A</span><div><b id="euNome"></b><small id="euEmail"></small></div></div>
-        <div class="eu-acoes"><button type="button" data-minha-senha>Trocar senha</button><button type="button" data-sair>Sair</button></div>
+        <div class="eu-acoes"><button type="button" data-minha-conta>Minha conta</button><button type="button" data-sair>Sair</button></div>
       </div>
     </aside>
 
@@ -570,7 +574,7 @@
           <p id="subtitulo"></p>
         </div>
         <div class="topo-acoes">
-          <button type="button" class="btn btn-borda so-celular" id="btnConta" aria-label="Minha conta"><svg class="i" aria-hidden="true"><use href="#i-user-round"/></svg></button>
+          <button type="button" class="btn btn-borda so-celular" id="btnConta" data-minha-conta aria-label="Minha conta"><svg class="i" aria-hidden="true"><use href="#i-user-round"/></svg></button>
           <button type="button" class="btn btn-borda" id="btnAtualizar" aria-label="Atualizar dados"><svg class="i" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span class="rotulo-btn">Atualizar</span></button>
           <button type="button" class="btn btn-borda so-computador" id="btnImportar" data-so="vendas" aria-label="Importar planilha"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg><span class="rotulo-btn">Importar planilha</span></button>
           <button type="button" class="btn btn-borda so-computador" id="btnExportarVendas" data-so="vendas" aria-label="Exportar vendas"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="rotulo-btn">Exportar</span></button>
@@ -927,14 +931,25 @@
     </form>
   </dialog>
 
-  <!-- ================= Minha conta (celular) ================= -->
+  <!-- ================= Minha conta ================= -->
   <dialog class="janela estreita" id="janelaConta" aria-labelledby="contaTitulo">
-    <form method="dialog">
+    <form method="dialog" id="formConta" novalidate>
       <div class="janela-topo">
         <div><h2 id="contaTitulo">Minha conta</h2><p id="contaSub"></p></div>
         <button type="button" class="fechar" data-fechar aria-label="Fechar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
-      <div class="janela-rodape" style="border-top:0">
+      <div class="janela-corpo">
+        <div class="cheio">
+          <label class="rotulo" for="contaNome">Seu nome no sistema</label>
+          <div class="nome-linha">
+            <input class="campo" id="contaNome" maxlength="40" autocomplete="name" aria-describedby="contaNomeAjuda" />
+            <button type="button" class="btn btn-borda" id="contaSalvarNome">Salvar nome</button>
+          </div>
+          <span class="ajuda" id="contaNomeAjuda">Os leads da landing chegam com o responsável Alan ou Meriany. Use o mesmo nome para ver os seus em Meus.</span>
+        </div>
+        <p class="erro-form" id="contaErro" role="alert"></p>
+      </div>
+      <div class="janela-rodape">
         <button type="button" class="btn btn-borda" data-minha-senha><svg class="i" aria-hidden="true"><use href="#i-key-round"/></svg>Trocar senha</button>
         <button type="button" class="btn btn-primario" data-sair><svg class="i" aria-hidden="true"><use href="#i-log-out"/></svg>Sair</button>
       </div>
@@ -946,11 +961,10 @@
 
   <script>
   // =====================================================================================
-  // CONFIGURAÇÃO: preencha uma vez (Supabase → Project Settings → API).
-  // As duas são públicas por natureza; quem protege os dados é o login + o RLS do banco.
+  // O CRM pega no n8n (bloco 2 do workflow, "Configuração do CRM") o endereço e a chave pública
+  // do Supabase, e guarda neste aparelho. Não precisa mexer aqui.
   // =====================================================================================
-  const SUPABASE_URL = "COLE_AQUI_A_PROJECT_URL";            // ex.: https://abcdefghijk.supabase.co
-  const SUPABASE_CHAVE_PUBLICA = "COLE_AQUI_A_CHAVE_PUBLICA"; // anon public ou sb_publishable_...
+  const ENDERECO_CONFIGURACAO = "https://n8n.srv1000187.hstgr.cloud/webhook/azul-crm-config";
   </script>
   <script>
   /* Contas do Painel: as mesmas da planilha "VENDAS AZUL - OVERVIEW" (abas PAINEL e CALC).
@@ -1258,9 +1272,10 @@ const LEITOR_XLSX = (() => {
   "use strict";
 
   // ---------- Ligação com o Supabase ----------
-  const CONFIGURADO = /^https?:\/\//.test(SUPABASE_URL) && !/COLE_AQUI/.test(SUPABASE_CHAVE_PUBLICA);
-  const BASE = String(SUPABASE_URL).replace(/\/+$/, "");
+  // O endereço e a chave pública vêm do n8n (bloco 2 do workflow) e ficam guardados neste aparelho.
+  let BASE = "", CHAVE_PUBLICA = "";
   const CHAVE_SESSAO = "azul_crm_sessao_v2";
+  const CHAVE_CONFIG = "azul_crm_config_v1";
 
   // ---------- Listas fixas ----------
   const ETAPAS = [
@@ -1403,6 +1418,29 @@ const LEITOR_XLSX = (() => {
     usuario: { id: d.user && d.user.id, email: d.user && d.user.email }, perfil: perfil || null
   });
 
+  // ---------- Configuração (vem do n8n) ----------
+  const configValida = (c) => !!c && /^https?:\/\/[^\s/]+$/.test(String(c.supabase_url || "")) && String(c.chave_publica || "").length > 10;
+  function lerConfigGuardada() {
+    try { const c = JSON.parse(localStorage.getItem(CHAVE_CONFIG) || "null"); return configValida(c) ? c : null; } catch (_) { return null; }
+  }
+  function guardarConfig(c) {
+    try { localStorage.setItem(CHAVE_CONFIG, JSON.stringify({ supabase_url: c.supabase_url, chave_publica: c.chave_publica })); } catch (_) { /* navegador sem armazenamento */ }
+  }
+  function usarConfig(c) { BASE = String(c.supabase_url).replace(/\/+$/, ""); CHAVE_PUBLICA = String(c.chave_publica); }
+  async function buscarConfig() {
+    const controle = new AbortController();
+    const limite = setTimeout(() => controle.abort(), 15000);
+    let r;
+    try { r = await fetch(ENDERECO_CONFIGURACAO, { cache: "no-store", signal: controle.signal }); }
+    catch (_) { throw new Error("Não consegui falar com o n8n. Confira a internet e se o workflow do CRM está publicado (ativo) no n8n, e tente de novo."); }
+    finally { clearTimeout(limite); }
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 404) throw new Error("O n8n respondeu, mas o workflow do CRM não está publicado (ativo). Publique no n8n e tente de novo.");
+    if (!r.ok) throw new Error(d.erro || "O n8n não entregou a configuração. No workflow do CRM, confira o bloco 2 (Configuração do CRM).");
+    if (!configValida(d)) throw new Error("A configuração que veio do n8n está incompleta. No workflow do CRM, confira o bloco 2 (Configuração do CRM).");
+    return { supabase_url: String(d.supabase_url).replace(/\/+$/, ""), chave_publica: String(d.chave_publica) };
+  }
+
   async function chamar(url, opcoes) {
     const controle = new AbortController();
     const limite = setTimeout(() => controle.abort(), 25000);
@@ -1422,7 +1460,7 @@ const LEITOR_XLSX = (() => {
     return "Não foi possível concluir. Tente de novo.";
   }
   async function auth(caminho, corpo, token, metodo = "POST") {
-    const headers = { apikey: SUPABASE_CHAVE_PUBLICA, "Content-Type": "application/json" };
+    const headers = { apikey: CHAVE_PUBLICA, "Content-Type": "application/json" };
     if (token) headers.Authorization = "Bearer " + token;
     const r = await chamar(BASE + "/auth/v1/" + caminho, { method: metodo, headers, body: corpo ? JSON.stringify(corpo) : undefined });
     const d = await r.json().catch(() => ({}));
@@ -1461,7 +1499,7 @@ const LEITOR_XLSX = (() => {
   }
   async function rest(caminho, { metodo = "GET", corpo, prefer, repetir = true } = {}) {
     const token = await tokenValido();
-    const headers = { apikey: SUPABASE_CHAVE_PUBLICA, Authorization: "Bearer " + token, Accept: "application/json" };
+    const headers = { apikey: CHAVE_PUBLICA, Authorization: "Bearer " + token, Accept: "application/json" };
     if (corpo !== undefined) headers["Content-Type"] = "application/json";
     if (prefer) headers.Prefer = prefer;
     const r = await chamar(BASE + "/rest/v1/" + caminho, { method: metodo, headers, body: corpo !== undefined ? JSON.stringify(corpo) : undefined });
@@ -1673,10 +1711,37 @@ const LEITOR_XLSX = (() => {
     $("#lEmail").focus();
   }
   $$("[data-sair]").forEach((b) => b.addEventListener("click", () => sair()));
-  $("#btnConta").addEventListener("click", () => {
-    $("#contaSub").textContent = `${usuarioNome()} · ${(sessao && sessao.perfil && sessao.perfil.email) || ""}`;
+  $$("[data-minha-conta]").forEach((b) => b.addEventListener("click", () => {
+    $("#contaSub").textContent = (sessao && sessao.perfil && sessao.perfil.email) || "";
+    $("#contaNome").value = usuarioNome();
+    $("#contaErro").textContent = "";
     $("#janelaConta").showModal();
-  });
+  }));
+  async function salvarMeuNome() {
+    const nome = $("#contaNome").value.trim().replace(/\s+/g, " ");
+    const erro = $("#contaErro");
+    if (nome.length < 2) { erro.textContent = "Digite seu nome."; $("#contaNome").focus(); return; }
+    if (nome === usuarioNome()) { $("#janelaConta").close(); return; }
+    erro.textContent = "";
+    const botao = $("#contaSalvarNome");
+    botao.classList.add("carregando");
+    try {
+      await rest("rpc/mudar_meu_nome", { metodo: "POST", corpo: { novo_nome: nome } });
+      await carregarPerfil();
+      iniciarApp();
+      $("#janelaConta").close();
+      avisar("Nome salvo.");
+    } catch (falha) {
+      if (falha.tipo === "sessao") { sair(falha.message); return; }
+      erro.textContent = falha.status === 404 || falha.codigo === "PGRST202"
+        ? "O banco está desatualizado. Rode o arquivo de instalação no Supabase de novo."
+        : falha.message;
+    } finally {
+      botao.classList.remove("carregando");
+    }
+  }
+  $("#contaSalvarNome").addEventListener("click", salvarMeuNome);
+  $("#contaNome").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); salvarMeuNome(); } });
 
   function iniciarApp() {
     $("#login").hidden = true;
@@ -3027,10 +3092,35 @@ const LEITOR_XLSX = (() => {
     }
     return true;
   }
-  window.addEventListener("hashchange", () => { if (/access_token=|error_code=/.test(location.hash)) tratarLinkDoEmail(); });
+  window.addEventListener("hashchange", () => { if (BASE && /access_token=|error_code=/.test(location.hash)) tratarLinkDoEmail(); });
+
+  $("#btnTentarConfig").addEventListener("click", () => location.reload());
+  async function prepararConfig() {
+    const guardada = lerConfigGuardada();
+    if (guardada) {
+      usarConfig(guardada);
+      // Confere em segundo plano se mudou no n8n; se mudou, recarrega já com a nova.
+      buscarConfig().then((nova) => {
+        if (nova.supabase_url === guardada.supabase_url && nova.chave_publica === guardada.chave_publica) return;
+        guardarConfig(nova);
+        if ($("#formNovaSenha").hidden) location.reload();
+      }).catch(() => { /* n8n fora do ar: segue com a configuração guardada */ });
+      return true;
+    }
+    try {
+      const nova = await buscarConfig();
+      guardarConfig(nova);
+      usarConfig(nova);
+      return true;
+    } catch (falha) {
+      $("#semConfigMotivo").textContent = falha.message;
+      mostrarFormulario("#semConfiguracao");
+      return false;
+    }
+  }
 
   (async function comecar() {
-    if (!CONFIGURADO) { mostrarFormulario("#semConfiguracao"); return; }
+    if (!(await prepararConfig())) return;
     if (await tratarLinkDoEmail()) return;
     const salva = lerSessaoSalva();
     if (salva && salva.refresh_token) {
