@@ -719,6 +719,7 @@
         <p class="menu-secao">Vendas e comissões</p>
         <button type="button" data-tela="vendas"><svg class="i" aria-hidden="true"><use href="#i-receipt-text"/></svg>Vendas<span class="contador" data-aguardando hidden></span></button>
         <button type="button" data-tela="painel"><svg class="i" aria-hidden="true"><use href="#i-chart-column-big"/></svg>Painel</button>
+        <button type="button" data-tela="painel" data-mapa><svg class="i" aria-hidden="true"><use href="#i-map"/></svg>Mapa do Brasil</button>
         <p class="menu-secao">Relacionamento</p>
         <button type="button" data-tela="disparos"><svg class="i" aria-hidden="true"><use href="#i-megaphone"/></svg>Disparos<span class="contador" data-campanhas-abertas hidden></span></button>
       </nav>
@@ -2024,7 +2025,7 @@ const LEITOR_XLSX = (() => {
   function normalizarVenda(v) {
     const p = v.percentual_comissao === null || v.percentual_comissao === undefined ? null : Number(v.percentual_comissao);
     return {
-      ...v, data: String(v.data || "").slice(0, 10), valor: Number(v.valor) || 0, percentual_comissao: p,
+      ...v, cliente: nomeBonito(v.cliente) || v.cliente, data: String(v.data || "").slice(0, 10), valor: Number(v.valor) || 0, percentual_comissao: p,
       valor_comissao: v.valor_comissao === null || v.valor_comissao === undefined ? null : Number(v.valor_comissao),
       pago: p !== null
     };
@@ -2055,6 +2056,8 @@ const LEITOR_XLSX = (() => {
     return String(nome || "").trim().toLowerCase().split(/\s+/).filter(Boolean)
       .map((p, i) => (i > 0 && MINUSCULAS.has(p) ? p : p.charAt(0).toUpperCase() + p.slice(1))).join(" ");
   }
+  // Nomes sempre no mesmo padrão na tela ("Maria da Silva"), venham da planilha, da landing ou digitados.
+  const normalizarLead = (l) => (l ? { ...l, nome: nomeBonito(l.nome) || l.nome } : l);
   const primeiroNome = (nome) => nomeBonito(String(nome || "").trim().split(/\s+/)[0] || "");
   const doDono = (lead) => estado.dono === "todos" || !lead.responsavel || lead.responsavel === usuarioNome();
   const podeContatar = (lead) => !lead.nao_contatar;
@@ -2282,7 +2285,7 @@ const LEITOR_XLSX = (() => {
         if (novos) avisar(novos === 1 ? "Chegou 1 lead novo." : `Chegaram ${novos} leads novos.`);
       }
       estado.idsLeads = new Set(leads.map((l) => l.id));
-      estado.leads = leads;
+      estado.leads = leads.map(normalizarLead);
       estado.vendas = vendas.map(normalizarVenda);
       estado.metas = Object.fromEntries((metas || []).map((m) => [String(m.mes).slice(0, 10), Number(m.valor)]));
       if (disparos) { estado.campanhas = disparos.campanhas; estado.modelos = disparos.modelos; estado.disparosProntos = true; }
@@ -2327,7 +2330,7 @@ const LEITOR_XLSX = (() => {
   function mudarTela(tela, gravar = true) {
     estado.tela = tela;
     Object.keys(TITULOS).forEach((t) => { $("#tela-" + t).hidden = t !== tela; });
-    $$("[data-tela]").forEach((b) => { if (b.dataset.tela === tela) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    marcarMenu();
     $$("[data-so]").forEach((b) => { b.hidden = !b.dataset.so.split(" ").includes(tela); });
     $("#titulo").textContent = TITULOS[tela][0];
     $("#subtitulo").textContent = TITULOS[tela][1];
@@ -2336,7 +2339,15 @@ const LEITOR_XLSX = (() => {
     renderizar();
     window.scrollTo(0, 0);
   }
-  $$("[data-tela]").forEach((b) => b.addEventListener("click", () => mudarTela(b.dataset.tela)));
+  function marcarMenu() {
+    const aqui = estado.tela === "painel" && estado.abaPainel === "mapa" ? "mapa" : estado.tela;
+    $$("[data-tela]").forEach((b) => { if (("mapa" in b.dataset ? "mapa" : b.dataset.tela) === aqui) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  }
+  $$("[data-tela]").forEach((b) => b.addEventListener("click", () => {
+    if ("mapa" in b.dataset) estado.abaPainel = "mapa";
+    else if (b.dataset.tela === "painel" && !b.closest(".abas")) estado.abaPainel = "geral";
+    mudarTela(b.dataset.tela);
+  }));
   window.addEventListener("popstate", () => { if (/access_token=|error_code=/.test(location.hash)) return; if (sessao && sessao.perfil && !$("#app").hidden) mudarTela(telaDoEndereco(), false); });
 
   function renderizar() {
@@ -2667,7 +2678,7 @@ const LEITOR_XLSX = (() => {
     try {
       const resposta = await rest(`leads_azul?id=eq.${encodeURIComponent(leadAberto.id)}`, { metodo: "PATCH", corpo: mudancas, prefer: "return=representation" });
       if (!resposta || !resposta.length) throw new ErroApi("acesso", "O lead não foi salvo. Seu usuário pode não ter permissão.");
-      Object.assign(leadAberto, resposta[0]);
+      Object.assign(leadAberto, normalizarLead(resposta[0]));
       const lead = leadAberto;
       ficha.close();
       renderizar();
@@ -2708,7 +2719,7 @@ const LEITOR_XLSX = (() => {
   $("#formNovoLead").addEventListener("submit", async (e) => {
     e.preventDefault();
     const erro = $("#nErro");
-    const nome = $("#nNome").value.trim().replace(/\s+/g, " ");
+    const nome = nomeBonito($("#nNome").value);
     const telefone = telefoneLimpo($("#nTelefone").value);
     const documento = digitos($("#nDocumento").value);
     const email = $("#nEmail").value.trim().toLowerCase();
@@ -2742,7 +2753,7 @@ const LEITOR_XLSX = (() => {
       const lead = resposta && resposta[0];
       janelaLead.close();
       if (lead) {
-        estado.leads.unshift(lead);
+        estado.leads.unshift(normalizarLead(lead));
         if (estado.idsLeads) estado.idsLeads.add(lead.id);
         renderizar();
         avisar("Lead cadastrado.");
@@ -2973,7 +2984,7 @@ const LEITOR_XLSX = (() => {
     e.preventDefault();
     const erro = $("#vdErro");
     const data = $("#vdData").value;
-    const cliente = $("#vdCliente").value.trim().replace(/\s+/g, " ");
+    const cliente = nomeBonito($("#vdCliente").value);
     const cpf = digitos($("#vdCpf").value);
     const telefone = telefoneLimpo($("#vdTelefone").value);
     const email = $("#vdEmail").value.trim().toLowerCase();
@@ -3263,6 +3274,7 @@ const LEITOR_XLSX = (() => {
     if (aba === estado.abaPainel) return;
     estado.abaPainel = aba;
     history.pushState(null, "", aba === "mapa" ? "#painel-mapa" : "#painel");
+    marcarMenu();
     renderizarPainel();
   }
   $("#pLimpar").addEventListener("click", () => { filtroPainel.ano = null; filtroPainel.produto = ""; filtroPainel.banco = ""; renderizarPainel(); });
